@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNFL 2.0 Playoff Bracket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sports, a league announcement
+   IDEA the NFL playoff picture board: two conference sides meeting at the Super Bowl
+   PICTURE the bracket itself, AFC red on the left, NFC blue on the right, Super Bowl in the middle
+   COLOUR white / deep navy ground, navy ink, AFC red #d50a0a, NFC blue #013369, gold accent for byes
+   TYPE Saira Condensed 800 + Inter
+   LAYOUT laptop: bracket full width under a modest title, seed tables in two columns below; phone: AFC bracket, NFC bracket, Super Bowl, tables stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1224);--ink:light-dark(#0b1630,#eef2fa);--mute:light-dark(#55607a,#9aa6c0);--line:light-dark(#dde2ec,#24304a);--card:light-dark(#f5f7fb,#111c33);--afc:light-dark(#c8102e,#ff5a6e);--nfc:light-dark(#013369,#6ea8ff);--gold:light-dark(#9a6b00,#f2c14e);--goldbg:light-dark(#fff4d6,#2a2312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+.lede{color:var(--mute);margin:.5rem 0 0;max-width:70ch}
+.sched{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px}
+.sched span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.sched b{font-weight:600}
+.bracket{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.75fr) minmax(0,.85fr) minmax(0,.75fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:12px;margin-top:28px;align-items:stretch}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.colhead{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px;text-align:center}
+.conf{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:22px;margin:0 0 6px}
+.afc .conf{color:var(--afc)}.nfc .conf{color:var(--nfc)}
+.m{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.afc .m{border-left:4px solid var(--afc)}.nfc .m{border-right:4px solid var(--nfc)}
+.t{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;font-size:14px}
+.t+.t{border-top:1px solid var(--line)}
+.sd{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:18px;text-align:center}
+.afc .sd{color:var(--afc)}.nfc .sd{color:var(--nfc)}
+.nm{font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.us{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rec{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--mute)}
+.bye{background:var(--goldbg);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.bye .tag{font-size:13px;color:var(--gold);font-weight:600;padding:0 10px 8px 42px}
+.tbd{color:var(--mute);font-size:13px;padding:10px;text-align:center;font-style:italic}
+.sb{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.trophy{width:64px;height:auto}
+.sb .disp{font-size:28px}
+.sb p{margin:0;font-size:13px;color:var(--mute)}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}th.n{text-align:right}
+td.s{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:18px}
+.afc td.s,.afc h2{color:var(--afc)}.nfc td.s,.nfc h2{color:var(--nfc)}
+h2{font-size:30px;margin-bottom:10px}
+.how{font-size:13px;color:var(--mute)}
+.out{font-size:14px;color:var(--mute);margin-top:10px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:8px}
+.note{border-top:3px solid var(--ink);padding-top:10px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0;font-size:15px}
+.mob{display:none}
+.wk{display:block;font-size:12px;font-weight:600;padding:4px 10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.wkcol h3{font-size:24px;margin-bottom:8px}
+.sg{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.sg .h{font-weight:600;line-height:1.3}
+.sg .c{font-size:13px;font-weight:600}
+.sg.afc .c{color:var(--afc)}.sg.nfc .c{color:var(--nfc)}
+.sg ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.sg .alt{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.wkgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.bracket{grid-template-columns:minmax(0,1fr)}.desk{display:none}.mob{display:block}.mob .rnd{margin-bottom:14px}.mob .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}.sb{padding:18px;border:1px solid var(--line);border-radius:10px}}
+@media(max-width:760px){.tables{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>MNFL 2.0 Playoff Picture</h1>
+  <p class="lede">The 2026 regular season ended after Week 12. Seven teams from each conference got in: four division winners and three wild cards. The #1 seeds get a bye through the Wild Card round. Each Wild Card game is one week, split across Weeks 13 and 14 around NFL byes.</p>
+  <div class="sched">
+    <span><b>Wild Card</b> · 3 games in Week 13, 3 in Week 14</span>
+    <span><b>Divisional</b> · Week 15</span>
+    <span><b>Conference Championships</b> · Week 16</span>
+    <span><b>Super Bowl</b> · Week 17</span>
+  </div>
+  <div class="bracket" id="bracket"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="color:var(--ink)">Wild Card schedule</h2>
+  <p class="lede" style="margin:0 0 14px">NFL byes: <b>Week 13</b> BAL, IND, LV, NYJ. <b>Week 14</b> ARI, DAL. Each game goes in the week that costs both teams the fewest starter points. Points are each player's season average per game under league scoring, based on current lineups.</p>
+  <div class="wkgrid" id="wks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tables" id="tables"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="color:var(--ink)">How the ties were broken</h2>
+  <div class="notes">
+    <div class="note"><h3>AFC EAST title: Fins up</h3><p>Fins up and Patriots both finished 10-2. Fins up beat the Patriots head-to-head in Week 8, 201.16–191.58.</p></div>
+    <div class="note"><h3>AFC #1 seed: Fins up</h3><p>Fins up and Baltimore Ravens both finished 10-2 and never played each other. As in the NFL, the next step is conference record: Fins up 7-1, Ravens 6-2. A points-for tiebreaker would flip this to the Ravens (2,369.82 vs 2,225.96).</p></div>
+    <div class="note"><h3>Division winners seed first</h3><p>As in the NFL, all four division winners take seeds 1–4. That's why the 10-2 Patriots are #5, and why the 9-3 Bears sit behind the 6-6 Saints in the NFC.</p></div>
+  </div>
+  <p class="out">Records and points for are final through Week 12, from Sleeper. NFL bye weeks come from Sleeper's 2026 NFL schedule.</p>
+</div></section>
+
+<script>
+{
+const AFC=[
+ {s:1,n:"Fins up",u:"batesb",r:"10-2",pf:"2,225.96",how:"AFC EAST champion"},
+ {s:2,n:"Baltimore Ravens",u:"donovini",r:"10-2",pf:"2,369.82",how:"AFC North champion"},
+ {s:3,n:"Denver Broncos",u:"OrderlyEric",r:"9-3",pf:"2,285.94",how:"AFC WEST champion"},
+ {s:4,n:"The Cryptic Houston Texan",u:"CantCatchACase",r:"8-4",pf:"1,867.48",how:"AFC South champion"},
+ {s:5,n:"Patriots",u:"n284",r:"10-2",pf:"2,153.00",how:"Wild card"},
+ {s:6,n:"Buffalo Bills",u:"cameronmarco052",r:"9-3",pf:"2,421.54",how:"Wild card"},
+ {s:7,n:"Pittsburgh Steelers",u:"NotSoLilRicky",r:"8-4",pf:"1,512.20",how:"Wild card"}];
+const NFC=[
+ {s:1,n:"Detriot Lions",u:"Winch98",r:"12-0",pf:"2,831.74",how:"NFC North champion"},
+ {s:2,n:"Team TagMeIfNeeded",u:"TagMeIfNeeded",r:"10-2",pf:"2,345.04",how:"NFC East champion"},
+ {s:3,n:"Arizona Cardinals",u:"Emilauskas10",r:"8-4",pf:"2,303.76",how:"NFC West champion"},
+ {s:4,n:"New Orleans Saints!",u:"fivewayrack",r:"6-6",pf:"1,793.32",how:"NFC South champion"},
+ {s:5,n:"Da Bears",u:"imurfather",r:"9-3",pf:"2,421.96",how:"Wild card"},
+ {s:6,n:"Packers",u:"Blad3runn3r10",r:"8-4",pf:"1,643.46",how:"Wild card"},
+ {s:7,n:"Rams",u:"KevinGreenSt",r:"7-5",pf:"2,006.00",how:"Wild card"}];
+const OUT={afc:"First out: Tennessee Titans (@LakFC88) 7-5 and Kansas City Chiefs (@ABlackettt) 7-5.",nfc:"First out: Commanders (@TerroristOC) 6-6 and Seattle Seahawks (@kyleturf) 6-6."};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row=t=>`<div class="t"><span class="sd">${t.s}</span><span class="nm">${esc(t.n)}<span class="us">@${esc(t.u)}</span></span><span class="rec">${t.r}</span></div>`;
+const WK={afc:{1:14,2:14,3:13},nfc:{1:13,2:13,3:14}};
+const game=(a,b,w)=>`<div class="m">${w?`<span class="wk">Week ${w}</span>`:''}${row(a)}${row(b)}</div>`;
+const bye=t=>`<div class="m bye">${row(t)}<div class="tag">Bye to the Divisional round</div></div>`;
+const tbd=x=>`<div class="m"><div class="tbd">${x}</div></div>`;
+const wc=c=>{const w=WK[c===AFC?'afc':'nfc'];return [game(c[1],c[6],w[1]),game(c[2],c[5],w[2]),game(c[3],c[4],w[3])].join('')};
+const SG=[
+ {w:13,k:'afc',c:'AFC #4 vs #5',h:'The Cryptic Houston Texan (@CantCatchACase) vs Patriots (@n284)',out:['Texan: Riley Patterson (K-BAL) 6.1, Nnamdi Madubuike (DT-BAL) 6.9, Cam Bynum (DB-IND) 7.5','Patriots: none'],alt:'Week 14 would cost the Patriots Mack Wilson Sr. (LB-ARI) 12.8. Week 13 costs 7.8 more in total, but it was the cheapest third game to move, and a kicker is the easiest spot to fill.'},
+ {w:13,k:'nfc',c:'NFC #2 vs #7',h:'Team TagMeIfNeeded (@TagMeIfNeeded) vs Rams (@KevinGreenSt)',out:['TagMeIfNeeded: Dane Belton (DB-NYJ) 13.8','Rams: Dareke Young (WR-LV) 1.7, Nick Westbrook-Ikhine (WR-IND) 0.0'],alt:'Week 14 would cost 22.8: Budda Baker (DB-ARI) 15.2 and Josh Sweat (DE-ARI) 7.6.'},
+ {w:13,k:'nfc',c:'NFC #3 vs #6',h:'Arizona Cardinals (@Emilauskas10) vs Packers (@Blad3runn3r10)',out:['Cardinals: none','Packers: Tyler Loop (K-BAL) 8.1, Kyle Hamilton (DB-BAL) 15.7'],alt:'Week 14 would cost 25.8: the Cardinals lose Trey McBride (TE-ARI) 17.4 and Zaven Collins (LB-ARI) 8.3.'},
+ {w:14,k:'afc',c:'AFC #2 vs #7',h:'Baltimore Ravens (@donovini) vs Pittsburgh Steelers (@NotSoLilRicky)',out:['Ravens: none','Steelers: Hunter Luepke (FB-DAL) 1.2'],alt:'Week 13 would cost 55.7, the most of any game: five starters from BAL and LV.'},
+ {w:14,k:'afc',c:'AFC #3 vs #6',h:'Denver Broncos (@OrderlyEric) vs Buffalo Bills (@cameronmarco052)',out:['Broncos: none','Bills: Denzel Burke (CB-ARI) 9.1'],alt:'Week 13 would cost 30.3: Ashton Jeanty (RB-LV), Rashod Bateman (WR-BAL) and Laiatu Latu (DL-IND).'},
+ {w:14,k:'nfc',c:'NFC #4 vs #5',h:'New Orleans Saints! (@fivewayrack) vs Da Bears (@imurfather)',out:['Saints: none','Bears: none'],alt:'Week 13 would cost 21.1: Isaiah Williams (WR-NYJ) and Demario Davis (LB-NYJ).'}];
+const sg=g=>`<div class="sg ${g.k}"><div class="c">${g.c}</div><div class="h">${esc(g.h)}</div><ul>${g.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="alt">${esc(g.alt)}</div></div>`;
+document.getElementById('wks').innerHTML=[13,14].map(w=>`<div class="wkcol"><h3>Week ${w}</h3>${SG.filter(g=>g.w===w).map(sg).join('')}</div>`).join('');
+const div=c=>bye(c[0])+tbd('#1 vs lowest remaining seed')+tbd('Other two winners');
+const conf=label=>tbd(label+' Championship');
+const trophy=`<svg class="trophy" viewBox="0 0 64 90" aria-hidden="true"><path d="M30 6 Q40 4 42 18 L40 52 Q38 60 34 62 L34 72 L30 72 L30 62 Q26 60 24 52 L22 18 Q24 4 30 6Z" fill="var(--gold)"/><path d="M33 6 Q40 6 42 18 L40 52 Q38 60 34 62 L34 72 L32 72Z" fill="color-mix(in srgb,var(--gold) 70%,#fff)"/><ellipse cx="38" cy="14" rx="10" ry="6" transform="rotate(-35 38 14)" fill="var(--ink)" opacity=".9"/><rect x="20" y="72" width="24" height="7" rx="1" fill="var(--ink)"/><rect x="16" y="79" width="32" height="9" rx="1.5" fill="var(--ink)"/></svg>`;
+const sb=`<div class="sb">${trophy}<div class="disp">Super Bowl</div><p>Week 17<br>AFC champion vs NFC champion</p></div>`;
+const col=(h,body,cls)=>`<div class="${cls}"><div class="colhead">${h}</div><div class="col" style="height:calc(100% - 24px)">${body}</div></div>`;
+const desk=[
+ col('Wild Card · Wk 13–14',`<div class="conf">AFC</div>`+wc(AFC),'afc desk'),
+ col('Divisional · Wk 15',div(AFC),'afc desk'),
+ col('AFC Championship · Wk 16',conf('AFC'),'afc desk'),
+ `<div class="desk" style="display:flex;align-items:center">${sb}</div>`,
+ col('NFC Championship · Wk 16',conf('NFC'),'nfc desk'),
+ col('Divisional · Wk 15',div(NFC),'nfc desk'),
+ col('Wild Card · Wk 13–14',`<div class="conf" style="text-align:right">NFC</div>`+wc(NFC),'nfc desk')].join('');
+const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div><div class="rnd"><div class="colhead" style="text-align:left">Wild Card · Weeks 13–14</div><div class="grid">${wc(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">Divisional · Week 15</div><div class="grid">${div(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">${L} Championship · Week 16</div><div class="grid">${conf(L)}</div></div></div>`;
+document.getElementById('bracket').innerHTML=desk+mob(AFC,'afc','AFC')+mob(NFC,'nfc','NFC')+`<div class="mob">${sb}</div>`;
+const table=(c,k,L)=>`<div class="${k}"><h2>${L} seeds</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Points for</th></tr></thead><tbody>${c.map(t=>`<tr><td class="s">${t.s}</td><td><b>${esc(t.n)}</b> <span class="how">@${esc(t.u)}</span><br><span class="how">${esc(t.how)}</span></td><td class="n">${t.r}</td><td class="n">${t.pf}</td></tr>`).join('')}</tbody></table></div><p class="out">${esc(OUT[k])}</p></div>`;
+document.getElementById('tables').innerHTML=table(AFC,'afc','AFC')+table(NFC,'nfc','NFC');
+}
+</script>
+</body>
+</html>
