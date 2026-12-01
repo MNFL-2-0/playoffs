@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNFL 2.0 Week 12 Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sports, a league news desk
+   IDEA a sports-network recap page: black masthead, live-style scoreboard strip, lead story with the big final
+   PICTURE the lead final score card (Lions 262.40 vs Bears 185.66) beside the headline
+   COLOUR white ground, near-black ink, broadcast red #d50a0a, AFC/NFC red and navy for seeds
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: masthead, scoreboard strip, lead story left with score card right, then sections in two columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f13);--ink:light-dark(#121212,#eef0f3);--mute:light-dark(#5b6170,#9aa2b2);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#f4f5f7,#161a22);--red:light-dark(#d50a0a,#ff4b4b);--bar:#0b0b0d;--strip:#1c1f26;--afc:light-dark(#c8102e,#ff5a6e);--nfc:light-dark(#013369,#6ea8ff);--gold:light-dark(#9a6b00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.cond,h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em;margin:0}
+.top{background:var(--bar);color:#fff;border-bottom:4px solid #d50a0a;padding-block:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1;text-transform:uppercase}
+.logo span{background:#d50a0a;padding:2px 8px;margin-left:6px;font-size:18px;vertical-align:3px}
+.nav{display:flex;gap:16px;font-weight:600;font-size:15px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.strip{background:var(--strip);color:#fff;padding-block:10px}
+.sb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.g{flex:none;width:172px;scroll-snap-align:start;background:#262a33;border-radius:6px;padding:7px 10px;font-size:14px}
+.g .f{font-size:12px;font-weight:700;color:#c9ced8;margin-bottom:3px}
+.g .r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.g .r span:first-child{overflow:hidden;text-overflow:ellipsis}
+.g .l{color:#9aa2b2}.g .w{font-weight:700}
+.g .n{font-variant-numeric:tabular-nums}
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;padding-block:28px 8px;align-items:start}
+.kick{color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;line-height:1.02}
+.dek{font-size:19px;color:var(--mute);margin:12px 0 14px;max-width:60ch}
+.body p{margin:0 0 12px;max-width:66ch}
+.by{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.final{background:var(--bar);color:#fff;border-radius:10px;overflow:hidden}
+.final .hd{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:10px 16px;background:#1c1f26}
+.final .hd b{color:#ff4b4b}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #23272f}
+.fr .tn{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;line-height:1.05}
+.fr .tu{font-size:13px;color:#9aa2b2}
+.fr .sc{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,5vw,48px);font-variant-numeric:tabular-nums;line-height:1}
+.fr.lo .sc,.fr.lo .tn{color:#8a92a3}
+.fr .rec{display:inline-block;font-size:12px;font-weight:700;background:#d50a0a;color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:4px}
+.final .ft{font-size:13px;color:#c9ced8;padding:10px 16px 14px;border-top:1px solid #23272f}
+section{padding-block:22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sh h2{font-size:28px;font-weight:800}
+.sh a{font-size:14px;font-weight:600;color:var(--red);text-decoration:none}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.p{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.p .rk{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--red)}
+.p .nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:23px;line-height:1.05}
+.p .pts{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:1;grid-row:2/4;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
+.p .pts small{display:block;font-size:13px;font-weight:600;color:var(--mute);text-align:right}
+.p .mt{font-size:14px;color:var(--mute)}
+.p .st{grid-column:1/-1;font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.story h3{font-size:24px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.story p{margin:0 0 10px}
+.box{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.box .r2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 12px;align-items:center}
+.box .r2+.r2{border-top:1px solid var(--line)}
+.box .r2 .t{font-weight:600}.box .r2 .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.box .r2 .s{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.box .r2.lo .s,.box .r2.lo .t{color:var(--mute)}
+.box .cap{font-size:13px;font-weight:700;background:var(--card);padding:6px 12px;border-bottom:1px solid var(--line)}
+.atl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.atl li{border-bottom:1px solid var(--line);padding:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:2px}
+:root .tag{color:var(--bg)}
+.wc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.m{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.m .cap{font-size:13px;font-weight:700;padding:6px 12px;color:#fff}
+.m.afc .cap{background:#c8102e}.m.nfc .cap{background:#013369}
+.m .tm{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px}
+.m .tm+.tm{border-top:1px solid var(--line)}
+.m .sd{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px}
+.m.afc .sd{color:var(--afc)}.m.nfc .sd{color:var(--nfc)}
+.m .nm{font-weight:600;line-height:1.2}.m .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.m .rc{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.m .rc b{display:block;color:var(--ink);font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.lead,.two{grid-template-columns:minmax(0,1fr)}.pl,.wc{grid-template-columns:minmax(0,1fr)}.atl{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:900px){.pl,.wc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.po{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.m .tm.lo .nm,.m .tm.lo .sd{opacity:.55}
+.m .res{font-size:13px;font-weight:600;padding:7px 12px;border-top:1px solid var(--line);background:var(--card)}
+@media(max-width:900px){.po{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:900px){.po{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="top pad"><div class="wrap">
+  <div class="logo">MNFL 2.0<span>Recap</span></div>
+  <nav class="nav" id="nav"></nav>
+</div></header>
+
+<div class="strip pad"><div class="wrap"><div class="sb" id="sb" aria-label="Final scores"></div></div></div>
+
+<main class="pad"><div class="wrap">
+<article class="lead" id="lead">
+  <div>
+    <div class="kick" id="kick"></div>
+    <h1 id="hl"></h1>
+    <p class="dek" id="dek"></p>
+    <div class="body" id="bodytext"></div>
+    <div class="by">MNFL 2.0 League Desk · Final scores from Sleeper</div>
+  </div>
+  <aside class="final" id="gotw" aria-label="Game of the week final"></aside>
+</article>
+<section id="playoffs" hidden><div class="sh"><h2 id="poT"></h2><a href="./">Full bracket</a></div><div class="po" id="po"></div><p class="note" id="poN"></p></section>
+<section><div class="sh"><h2>Top performers</h2></div><div class="pl" id="pl"></div></section>
+<section><div class="two">
+  <div class="story"><div class="sh"><h2 id="thT"></h2></div><div id="thr"></div><p class="note" id="thN"></p></div>
+  <div class="story" id="spot"><div class="sh"><h2 id="spT"></h2></div><div id="spG"></div><p id="spP"></p></div>
+</div></section>
+<section><div class="sh"><h2>Around the league</h2></div><ul class="atl" id="atl"></ul></section>
+<section id="preview"><div class="sh"><h2 id="pvT"></h2><a href="./">Full bracket</a></div><div class="wc" id="wc"></div><div id="pvN"></div></section>
+</div></main>
+
+<footer class="pad"><div class="wrap" id="foot"></div></footer>
+
+<!-- RECAP DATA: each week, replace only the JSON between the two marker lines. Layout code below stays the same. -->
+<!-- BEGIN RECAP DATA -->
+<script type="application/json" id="recap-data">
+{
+ "week": 12,
+ "kicker": "Week 12 · Regular season finale",
+ "headline": "Lions finish 12-0 with the week's top score",
+ "dek": "Detriot Lions (@Winch98) put up 262.40, the most of Week 12, and beat Da Bears 262.40–185.66 to close the regular season unbeaten.",
+ "body": [
+  "The Lions' 262.40 was 40.56 ahead of the next-best score, Arizona Cardinals' 221.84. Da Bears' 185.66 was the 6th-best score of the week, the highest in a loss. The game's 448.06 combined points were the most of any matchup.",
+  "The Lions take the NFC #1 seed and a Wild Card bye into the playoffs. Fins up hold the AFC #1 seed after a 209.12–42.90 win over NY Jets, the week's biggest blowout."
+ ],
+ "finals": [
+  ["Detriot Lions","262.40","Da Bears","185.66"],["Arizona Cardinals","221.84","Commanders","169.80"],["Tennessee Titans","219.30","Jaguars","118.44"],
+  ["Team TagMeIfNeeded","211.32","Philadephia Eagles","171.88"],["Fins up","209.12","NY Jets","42.90"],["Patriots","182.10","SAN DIEGO Chargers","169.34"],
+  ["Kansas City Chiefs","181.24","Buffalo Bills","151.84"],["The Cryptic Houston Texan","179.36","Baltimore Ravens","152.44"],["Cincinatti Bengals","178.16","New Orleans Saints!","102.92"],
+  ["San Francisco 49ers","164.20","Seattle Seahawks","158.14"],["Pittsburgh Steelers","153.62","Denver Broncos","133.72"],["Tampa Bay Buccaneers","138.20","Carolina Panthers","132.02"],
+  ["Packers","133.52","Rams","111.10"],["New York Giants","125.10","The Meatcutter","105.60"],["browns","75.50","Las Vegas Raiders","48.20"],["MINNESOTA VIKINGS","66.84","Atlanta Falcons","48.02"]
+ ],
+ "gotw": {"label":"GAME OF THE WEEK","w":{"n":"Detriot Lions","u":"@Winch98","rec":"12-0","s":"262.40"},"l":{"n":"Da Bears","u":"@imurfather","rec":"9-3","s":"185.66"},"foot":"Margin 76.74 · 448.06 combined, the most of any game"},
+ "playoffs": null,
+ "performers": [
+  {"rk":"Player of the Week","n":"Jahmyr Gibbs","pos":"RB · DET","m":"@TerroristOC · Commanders","p":"48.2","st":"21 CAR, 205 YD, 3 TD, 5/5 REC, 47 YD"},
+  {"rk":"Runner-up","n":"DeVonta Smith","pos":"WR · PHI","m":"@LakFC88 · Tennessee Titans","p":"43","st":"11/14 REC, 200 YD, 2 TD"},
+  {"rk":"Runner-up","n":"Carson Schwesinger","pos":"LB · CLE","m":"@imurfather · Da Bears","p":"42","st":"2 SACK, 14 TKL, 2 QB HIT, 1 PD"}
+ ],
+ "thrillers": {"title":"Thrillers","games":[
+   {"cap":"FINAL · margin 6.06","w":{"n":"San Francisco 49ers","sub":"@AllstarIsaac · 5-7","s":"164.20"},"l":{"n":"Seattle Seahawks","sub":"@kyleturf · 6-6","s":"158.14"}},
+   {"cap":"FINAL · margin 6.18","w":{"n":"Tampa Bay Buccaneers","sub":"@kingsi · 5-7","s":"138.20"},"l":{"n":"Carolina Panthers","sub":"@KyberNFOS · 2-10","s":"132.02"}}],
+  "note":"Every game decided by under 10 points. Next closest: Patriots 182.10 def. SAN DIEGO Chargers 169.34 (12.76)."},
+ "spotlight": {"title":"First win","game":{"cap":"FINAL","w":{"n":"MINNESOTA VIKINGS","sub":"@Lochmann20 · 1-11","s":"66.84"},"l":{"n":"Atlanta Falcons","sub":"@ConceptX · 0-12","s":"48.02"}},
+  "text":"The MINNESOTA VIKINGS came into the finale 0-11 and won with 66.84, the lowest winning score of the week (29th of 32). Atlanta Falcons and Las Vegas Raiders both finish 0-12."},
+ "around": [
+  ["Biggest blowout","Fins up (@batesb) 209.12 def. NY Jets (@BRAZO2FA) 42.90, a 166.22-point margin."],
+  ["Best manager","@CoreyIsFat. Sleeper says the Bengals' lineup was 98% of perfect (181.16), good for a 178.16–102.92 win over New Orleans Saints!"],
+  ["Tough luck","Da Bears (@imurfather) scored 185.66, the 6th-best score of the week, and still lost."],
+  ["Overachiever","New York Giants (@Ruggs0Speed) beat their 66.94 projection by 87% with 125.10, then beat The Meatcutter by 19.50."],
+  ["Below expectation","Denver Broncos (@OrderlyEric) missed their 186.39 projection by 28% and fell 153.62–133.72 to Pittsburgh Steelers."],
+  ["Bench pain","@donovini left Ethan Burke (DE - BAL, 32 pts) on the bench in a 179.36–152.44 loss to The Cryptic Houston Texan."]
+ ],
+ "preview": {"title":"Wild Card · Week 13","games":[
+   {"k":"afc","cap":"AFC · #4 vs #5","a":{"seed":4,"n":"The Cryptic Houston Texan","u":"@CantCatchACase","rec":"8-4","proj":""},"b":{"seed":5,"n":"Patriots","u":"@n284","rec":"10-2","proj":""}},
+   {"k":"nfc","cap":"NFC · #2 vs #7","a":{"seed":2,"n":"Team TagMeIfNeeded","u":"@TagMeIfNeeded","rec":"10-2","proj":""},"b":{"seed":7,"n":"Rams","u":"@KevinGreenSt","rec":"7-5","proj":""}},
+   {"k":"nfc","cap":"NFC · #3 vs #6","a":{"seed":3,"n":"Arizona Cardinals","u":"@Emilauskas10","rec":"8-4","proj":""},"b":{"seed":6,"n":"Packers","u":"@Blad3runn3r10","rec":"8-4","proj":""}}],
+  "notes":["Week 14: Baltimore Ravens vs Pittsburgh Steelers, Denver Broncos vs Buffalo Bills, New Orleans Saints! vs Da Bears. Byes: Fins up and Detriot Lions.","Week 13 projections will appear here once Sleeper posts them."]},
+ "footer": "Scores and records from Sleeper, final through Week 12. Seeds and the playoff schedule follow the MNFL 2.0 playoff bracket."
+}
+</script>
+<!-- END RECAP DATA -->
+
+<script>
+{
+const D=JSON.parse(document.getElementById('recap-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TK={"Detriot Lions":"Lions","Da Bears":"Bears","Arizona Cardinals":"Cardinals","Commanders":"Commanders","Tennessee Titans":"Titans","Jaguars":"Jaguars","Team TagMeIfNeeded":"TagMe","Philadephia Eagles":"Eagles","Fins up":"Fins up","NY Jets":"Jets","Patriots":"Patriots","SAN DIEGO Chargers":"Chargers","Kansas City Chiefs":"Chiefs","Buffalo Bills":"Bills","The Cryptic Houston Texan":"Texan","Baltimore Ravens":"Ravens","Cincinatti Bengals":"Bengals","New Orleans Saints!":"Saints","San Francisco 49ers":"49ers","Seattle Seahawks":"Seahawks","Pittsburgh Steelers":"Steelers","Denver Broncos":"Broncos","Tampa Bay Buccaneers":"Buccaneers","Carolina Panthers":"Panthers","Packers":"Packers","Rams":"Rams","New York Giants":"Giants","The Meatcutter":"Meatcutter","browns":"browns","Las Vegas Raiders":"Raiders","MINNESOTA VIKINGS":"Vikings","Atlanta Falcons":"Falcons"};
+const sh=n=>TK[n]||n;
+document.title=`MNFL 2.0 Week ${D.week} Recap`;
+$('nav').innerHTML=`<a href="#lead">Week ${esc(D.week)}</a>${D.preview?'<a href="#preview">Next week</a>':''}<a href="./">Bracket</a>`;
+$('sb').innerHTML=D.finals.map(([a,as,b,bs])=>`<div class="g"><div class="f">FINAL</div><div class="r w"><span>${esc(sh(a))}</span><span class="n">${esc(as)}</span></div><div class="r l"><span>${esc(sh(b))}</span><span class="n">${esc(bs)}</span></div></div>`).join('');
+$('kick').textContent=D.kicker;$('hl').textContent=D.headline;$('dek').textContent=D.dek;
+$('bodytext').innerHTML=D.body.map(p=>`<p>${esc(p)}</p>`).join('');
+const G=D.gotw;
+$('gotw').innerHTML=`<div class="hd"><span>FINAL · Week ${esc(D.week)}</span><b>${esc(G.label)}</b></div><div class="fr"><div><div class="tn">${esc(G.w.n)}<span class="rec">${esc(G.w.rec)}</span></div><div class="tu">${esc(G.w.u)}</div></div><div class="sc">${esc(G.w.s)}</div></div><div class="fr lo"><div><div class="tn">${esc(G.l.n)}</div><div class="tu">${esc(G.l.u)} · ${esc(G.l.rec)}</div></div><div class="sc">${esc(G.l.s)}</div></div><div class="ft">${esc(G.foot)}</div>`;
+if(D.playoffs){$('playoffs').hidden=false;$('poT').textContent=D.playoffs.title;
+ const pt=(t,lo)=>`<div class="tm${lo?' lo':''}"><span class="sd">${esc(t.seed)}</span><span class="nm">${esc(t.n)}<small>${esc(t.u)}</small></span><span class="rc"><b>${esc(t.s)}</b></span></div>`;
+ $('po').innerHTML=D.playoffs.games.map(g=>`<div class="m ${esc(g.k)}"><div class="cap">${esc(g.cap)}</div>${pt(g.w)}${pt(g.l,1)}<div class="res">${esc(g.res)}</div></div>`).join('');
+ $('poN').textContent=D.playoffs.note||'';}
+$('pl').innerHTML=D.performers.map(x=>`<div class="p"><div class="rk">${esc(x.rk)}</div><div class="nm">${esc(x.n)}</div><div class="pts">${esc(x.p)}<small>pts</small></div><div class="mt">${esc(x.pos)} · ${esc(x.m)}</div><div class="st">${esc(x.st)}</div></div>`).join('');
+const bx=g=>`<div class="box"><div class="cap">${esc(g.cap)}</div><div class="r2"><div class="t">${esc(g.w.n)}<small>${esc(g.w.sub)}</small></div><div class="s">${esc(g.w.s)}</div></div><div class="r2 lo"><div class="t">${esc(g.l.n)}<small>${esc(g.l.sub)}</small></div><div class="s">${esc(g.l.s)}</div></div></div>`;
+$('thT').textContent=D.thrillers.title;$('thr').innerHTML=D.thrillers.games.map(bx).join('');$('thN').textContent=D.thrillers.note||'';
+if(D.spotlight){$('spT').textContent=D.spotlight.title;$('spG').innerHTML=D.spotlight.game?bx(D.spotlight.game):'';$('spP').textContent=D.spotlight.text;}else{$('spot').hidden=true}
+$('atl').innerHTML=D.around.map(([k,v])=>`<li><span class="tag">${esc(k)}</span>${esc(v)}</li>`).join('');
+if(D.preview){$('pvT').textContent=D.preview.title;
+ const tm=t=>`<div class="tm"><span class="sd">${esc(t.seed)}</span><span class="nm">${esc(t.n)}<small>${esc(t.u)}</small></span><span class="rc">${t.proj?`<b>${esc(t.proj)}</b>proj · `:''}${esc(t.rec)}</span></div>`;
+ $('wc').innerHTML=D.preview.games.map(g=>`<div class="m ${esc(g.k)}"><div class="cap">${esc(g.cap)}</div>${tm(g.a)}${tm(g.b)}</div>`).join('');
+ $('pvN').innerHTML=(D.preview.notes||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('');}else{$('preview').hidden=true}
+$('foot').textContent=D.footer;
+}
+</script>
+</body>
+</html>

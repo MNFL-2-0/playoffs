@@ -91,115 +91,123 @@ section{padding-block:22px}
 footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:13px;color:var(--mute)}
 @media(max-width:900px){.lead,.two{grid-template-columns:minmax(0,1fr)}.pl,.wc{grid-template-columns:minmax(0,1fr)}.atl{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:600px) and (max-width:900px){.pl,.wc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.po{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.m .tm.lo .nm,.m .tm.lo .sd{opacity:.55}
+.m .res{font-size:13px;font-weight:600;padding:7px 12px;border-top:1px solid var(--line);background:var(--card)}
+@media(max-width:900px){.po{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:900px){.po{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 
 <header class="top pad"><div class="wrap">
   <div class="logo">MNFL 2.0<span>Recap</span></div>
-  <nav class="nav"><a href="#lead">Week 12</a><a href="#wildcard">Wild Card</a><a href="./">Bracket</a></nav>
+  <nav class="nav" id="nav"></nav>
 </div></header>
 
-<div class="strip pad"><div class="wrap"><div class="sb" id="sb" aria-label="Week 12 final scores"></div></div></div>
+<div class="strip pad"><div class="wrap"><div class="sb" id="sb" aria-label="Final scores"></div></div></div>
 
 <main class="pad"><div class="wrap">
-
 <article class="lead" id="lead">
   <div>
-    <div class="kick">Week 12 · Regular season finale</div>
-    <h1>Lions finish 12-0 with the week's top score</h1>
-    <p class="dek">Detriot Lions (@Winch98) put up 262.40, the most of Week 12, and beat Da Bears 262.40–185.66 to close the regular season unbeaten.</p>
-    <div class="body">
-      <p>The Lions' 262.40 was 40.56 ahead of the next-best score, Arizona Cardinals' 221.84. Da Bears' 185.66 was the 6th-best score of the week, the highest in a loss. The game's 448.06 combined points were the most of any matchup.</p>
-      <p>The Lions take the NFC #1 seed and a Wild Card bye into the playoffs. Fins up hold the AFC #1 seed after a 209.12–42.90 win over NY Jets, the week's biggest blowout.</p>
-    </div>
+    <div class="kick" id="kick"></div>
+    <h1 id="hl"></h1>
+    <p class="dek" id="dek"></p>
+    <div class="body" id="bodytext"></div>
     <div class="by">MNFL 2.0 League Desk · Final scores from Sleeper</div>
   </div>
-  <aside class="final" aria-label="Game of the week final">
-    <div class="hd"><span>FINAL · Week 12</span><b>GAME OF THE WEEK</b></div>
-    <div class="fr"><div><div class="tn">Detriot Lions<span class="rec">12-0</span></div><div class="tu">@Winch98</div></div><div class="sc">262.40</div></div>
-    <div class="fr lo"><div><div class="tn">Da Bears</div><div class="tu">@imurfather · 9-3</div></div><div class="sc">185.66</div></div>
-    <div class="ft">Margin 76.74 · 448.06 combined, the most of any game</div>
-  </aside>
+  <aside class="final" id="gotw" aria-label="Game of the week final"></aside>
 </article>
-
-<section>
-  <div class="sh"><h2>Top performers</h2></div>
-  <div class="pl" id="pl"></div>
-</section>
-
-<section>
-  <div class="two">
-    <div class="story">
-      <div class="sh"><h2>Thrillers</h2></div>
-      <div id="thr"></div>
-      <p class="note">Every game decided by under 10 points. Next closest: Patriots 182.10 def. SAN DIEGO Chargers 169.34 (12.76).</p>
-    </div>
-    <div class="story">
-      <div class="sh"><h2>First win</h2></div>
-      <div class="box"><div class="cap">FINAL</div>
-        <div class="r2"><div class="t">MINNESOTA VIKINGS<small>@Lochmann20 · 1-11</small></div><div class="s">66.84</div></div>
-        <div class="r2 lo"><div class="t">Atlanta Falcons<small>@ConceptX · 0-12</small></div><div class="s">48.02</div></div>
-      </div>
-      <p>The MINNESOTA VIKINGS came into the finale 0-11 and won with 66.84, the lowest winning score of the week (29th of 32). Atlanta Falcons and Las Vegas Raiders both finish 0-12.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="sh"><h2>Around the league</h2></div>
-  <ul class="atl" id="atl"></ul>
-</section>
-
-<section id="wildcard">
-  <div class="sh"><h2>Wild Card · Week 13</h2><a href="./">Full bracket</a></div>
-  <div class="wc" id="wc"></div>
-  <p class="note" id="wcnote"></p>
-  <p class="note">Week 13 projections will appear here once Sleeper posts them.</p>
-</section>
-
+<section id="playoffs" hidden><div class="sh"><h2 id="poT"></h2><a href="./">Full bracket</a></div><div class="po" id="po"></div><p class="note" id="poN"></p></section>
+<section><div class="sh"><h2>Top performers</h2></div><div class="pl" id="pl"></div></section>
+<section><div class="two">
+  <div class="story"><div class="sh"><h2 id="thT"></h2></div><div id="thr"></div><p class="note" id="thN"></p></div>
+  <div class="story" id="spot"><div class="sh"><h2 id="spT"></h2></div><div id="spG"></div><p id="spP"></p></div>
+</div></section>
+<section><div class="sh"><h2>Around the league</h2></div><ul class="atl" id="atl"></ul></section>
+<section id="preview"><div class="sh"><h2 id="pvT"></h2><a href="./">Full bracket</a></div><div class="wc" id="wc"></div><div id="pvN"></div></section>
 </div></main>
 
-<footer class="pad"><div class="wrap">Test edition. Scores and records from Sleeper, final through Week 12. Seeds and the Wild Card schedule follow the MNFL 2.0 playoff bracket.</div></footer>
+<footer class="pad"><div class="wrap" id="foot"></div></footer>
+
+<!-- RECAP DATA: each week, replace only the JSON between the two marker lines. Layout code below stays the same. -->
+<!-- BEGIN RECAP DATA -->
+<script type="application/json" id="recap-data">
+{
+ "week": 12,
+ "kicker": "Week 12 · Regular season finale",
+ "headline": "Lions finish 12-0 with the week's top score",
+ "dek": "Detriot Lions (@Winch98) put up 262.40, the most of Week 12, and beat Da Bears 262.40–185.66 to close the regular season unbeaten.",
+ "body": [
+  "The Lions' 262.40 was 40.56 ahead of the next-best score, Arizona Cardinals' 221.84. Da Bears' 185.66 was the 6th-best score of the week, the highest in a loss. The game's 448.06 combined points were the most of any matchup.",
+  "The Lions take the NFC #1 seed and a Wild Card bye into the playoffs. Fins up hold the AFC #1 seed after a 209.12–42.90 win over NY Jets, the week's biggest blowout."
+ ],
+ "finals": [
+  ["Detriot Lions","262.40","Da Bears","185.66"],["Arizona Cardinals","221.84","Commanders","169.80"],["Tennessee Titans","219.30","Jaguars","118.44"],
+  ["Team TagMeIfNeeded","211.32","Philadephia Eagles","171.88"],["Fins up","209.12","NY Jets","42.90"],["Patriots","182.10","SAN DIEGO Chargers","169.34"],
+  ["Kansas City Chiefs","181.24","Buffalo Bills","151.84"],["The Cryptic Houston Texan","179.36","Baltimore Ravens","152.44"],["Cincinatti Bengals","178.16","New Orleans Saints!","102.92"],
+  ["San Francisco 49ers","164.20","Seattle Seahawks","158.14"],["Pittsburgh Steelers","153.62","Denver Broncos","133.72"],["Tampa Bay Buccaneers","138.20","Carolina Panthers","132.02"],
+  ["Packers","133.52","Rams","111.10"],["New York Giants","125.10","The Meatcutter","105.60"],["browns","75.50","Las Vegas Raiders","48.20"],["MINNESOTA VIKINGS","66.84","Atlanta Falcons","48.02"]
+ ],
+ "gotw": {"label":"GAME OF THE WEEK","w":{"n":"Detriot Lions","u":"@Winch98","rec":"12-0","s":"262.40"},"l":{"n":"Da Bears","u":"@imurfather","rec":"9-3","s":"185.66"},"foot":"Margin 76.74 · 448.06 combined, the most of any game"},
+ "playoffs": null,
+ "performers": [
+  {"rk":"Player of the Week","n":"Jahmyr Gibbs","pos":"RB · DET","m":"@TerroristOC · Commanders","p":"48.2","st":"21 CAR, 205 YD, 3 TD, 5/5 REC, 47 YD"},
+  {"rk":"Runner-up","n":"DeVonta Smith","pos":"WR · PHI","m":"@LakFC88 · Tennessee Titans","p":"43","st":"11/14 REC, 200 YD, 2 TD"},
+  {"rk":"Runner-up","n":"Carson Schwesinger","pos":"LB · CLE","m":"@imurfather · Da Bears","p":"42","st":"2 SACK, 14 TKL, 2 QB HIT, 1 PD"}
+ ],
+ "thrillers": {"title":"Thrillers","games":[
+   {"cap":"FINAL · margin 6.06","w":{"n":"San Francisco 49ers","sub":"@AllstarIsaac · 5-7","s":"164.20"},"l":{"n":"Seattle Seahawks","sub":"@kyleturf · 6-6","s":"158.14"}},
+   {"cap":"FINAL · margin 6.18","w":{"n":"Tampa Bay Buccaneers","sub":"@kingsi · 5-7","s":"138.20"},"l":{"n":"Carolina Panthers","sub":"@KyberNFOS · 2-10","s":"132.02"}}],
+  "note":"Every game decided by under 10 points. Next closest: Patriots 182.10 def. SAN DIEGO Chargers 169.34 (12.76)."},
+ "spotlight": {"title":"First win","game":{"cap":"FINAL","w":{"n":"MINNESOTA VIKINGS","sub":"@Lochmann20 · 1-11","s":"66.84"},"l":{"n":"Atlanta Falcons","sub":"@ConceptX · 0-12","s":"48.02"}},
+  "text":"The MINNESOTA VIKINGS came into the finale 0-11 and won with 66.84, the lowest winning score of the week (29th of 32). Atlanta Falcons and Las Vegas Raiders both finish 0-12."},
+ "around": [
+  ["Biggest blowout","Fins up (@batesb) 209.12 def. NY Jets (@BRAZO2FA) 42.90, a 166.22-point margin."],
+  ["Best manager","@CoreyIsFat. Sleeper says the Bengals' lineup was 98% of perfect (181.16), good for a 178.16–102.92 win over New Orleans Saints!"],
+  ["Tough luck","Da Bears (@imurfather) scored 185.66, the 6th-best score of the week, and still lost."],
+  ["Overachiever","New York Giants (@Ruggs0Speed) beat their 66.94 projection by 87% with 125.10, then beat The Meatcutter by 19.50."],
+  ["Below expectation","Denver Broncos (@OrderlyEric) missed their 186.39 projection by 28% and fell 153.62–133.72 to Pittsburgh Steelers."],
+  ["Bench pain","@donovini left Ethan Burke (DE - BAL, 32 pts) on the bench in a 179.36–152.44 loss to The Cryptic Houston Texan."]
+ ],
+ "preview": {"title":"Wild Card · Week 13","games":[
+   {"k":"afc","cap":"AFC · #4 vs #5","a":{"seed":4,"n":"The Cryptic Houston Texan","u":"@CantCatchACase","rec":"8-4","proj":""},"b":{"seed":5,"n":"Patriots","u":"@n284","rec":"10-2","proj":""}},
+   {"k":"nfc","cap":"NFC · #2 vs #7","a":{"seed":2,"n":"Team TagMeIfNeeded","u":"@TagMeIfNeeded","rec":"10-2","proj":""},"b":{"seed":7,"n":"Rams","u":"@KevinGreenSt","rec":"7-5","proj":""}},
+   {"k":"nfc","cap":"NFC · #3 vs #6","a":{"seed":3,"n":"Arizona Cardinals","u":"@Emilauskas10","rec":"8-4","proj":""},"b":{"seed":6,"n":"Packers","u":"@Blad3runn3r10","rec":"8-4","proj":""}}],
+  "notes":["Week 14: Baltimore Ravens vs Pittsburgh Steelers, Denver Broncos vs Buffalo Bills, New Orleans Saints! vs Da Bears. Byes: Fins up and Detriot Lions.","Week 13 projections will appear here once Sleeper posts them."]},
+ "footer": "Scores and records from Sleeper, final through Week 12. Seeds and the playoff schedule follow the MNFL 2.0 playoff bracket."
+}
+</script>
+<!-- END RECAP DATA -->
 
 <script>
 {
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FIN=[
- ["Detriot Lions","262.40","Da Bears","185.66"],["Arizona Cardinals","221.84","Commanders","169.80"],["Tennessee Titans","219.30","Jaguars","118.44"],
- ["Team TagMeIfNeeded","211.32","Philadephia Eagles","171.88"],["Fins up","209.12","NY Jets","42.90"],["Patriots","182.10","SAN DIEGO Chargers","169.34"],
- ["Kansas City Chiefs","181.24","Buffalo Bills","151.84"],["The Cryptic Houston Texan","179.36","Baltimore Ravens","152.44"],["Cincinatti Bengals","178.16","New Orleans Saints!","102.92"],
- ["San Francisco 49ers","164.20","Seattle Seahawks","158.14"],["Pittsburgh Steelers","153.62","Denver Broncos","133.72"],["Tampa Bay Buccaneers","138.20","Carolina Panthers","132.02"],
- ["Packers","133.52","Rams","111.10"],["New York Giants","125.10","The Meatcutter","105.60"],["browns","75.50","Las Vegas Raiders","48.20"],["MINNESOTA VIKINGS","66.84","Atlanta Falcons","48.02"]];
+const D=JSON.parse(document.getElementById('recap-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TK={"Detriot Lions":"Lions","Da Bears":"Bears","Arizona Cardinals":"Cardinals","Commanders":"Commanders","Tennessee Titans":"Titans","Jaguars":"Jaguars","Team TagMeIfNeeded":"TagMe","Philadephia Eagles":"Eagles","Fins up":"Fins up","NY Jets":"Jets","Patriots":"Patriots","SAN DIEGO Chargers":"Chargers","Kansas City Chiefs":"Chiefs","Buffalo Bills":"Bills","The Cryptic Houston Texan":"Texan","Baltimore Ravens":"Ravens","Cincinatti Bengals":"Bengals","New Orleans Saints!":"Saints","San Francisco 49ers":"49ers","Seattle Seahawks":"Seahawks","Pittsburgh Steelers":"Steelers","Denver Broncos":"Broncos","Tampa Bay Buccaneers":"Buccaneers","Carolina Panthers":"Panthers","Packers":"Packers","Rams":"Rams","New York Giants":"Giants","The Meatcutter":"Meatcutter","browns":"browns","Las Vegas Raiders":"Raiders","MINNESOTA VIKINGS":"Vikings","Atlanta Falcons":"Falcons"};
-document.getElementById('sb').innerHTML=FIN.map(([a,as,b,bs])=>`<div class="g"><div class="f">FINAL</div><div class="r w"><span>${esc(TK[a])}</span><span class="n">${as}</span></div><div class="r l"><span>${esc(TK[b])}</span><span class="n">${bs}</span></div></div>`).join('');
-
-const PL=[
- {rk:"Player of the Week",n:"Jahmyr Gibbs",pos:"RB · DET",m:"@TerroristOC · Commanders",p:"48.2",st:"21 CAR, 205 YD, 3 TD, 5/5 REC, 47 YD"},
- {rk:"Runner-up",n:"DeVonta Smith",pos:"WR · PHI",m:"@LakFC88 · Tennessee Titans",p:"43",st:"11/14 REC, 200 YD, 2 TD"},
- {rk:"Runner-up",n:"Carson Schwesinger",pos:"LB · CLE",m:"@imurfather · Da Bears",p:"42",st:"2 SACK, 14 TKL, 2 QB HIT, 1 PD"}];
-document.getElementById('pl').innerHTML=PL.map(x=>`<div class="p"><div class="rk">${x.rk}</div><div class="nm">${esc(x.n)}</div><div class="pts">${x.p}<small>pts</small></div><div class="mt">${esc(x.pos)} · ${esc(x.m)}</div><div class="st">${esc(x.st)}</div></div>`).join('');
-
-const THR=[["San Francisco 49ers","@AllstarIsaac · 5-7","164.20","Seattle Seahawks","@kyleturf · 6-6","158.14","6.06"],["Tampa Bay Buccaneers","@kingsi · 5-7","138.20","Carolina Panthers","@KyberNFOS · 2-10","132.02","6.18"]];
-document.getElementById('thr').innerHTML=THR.map(t=>`<div class="box"><div class="cap">FINAL · margin ${t[6]}</div><div class="r2"><div class="t">${esc(t[0])}<small>${esc(t[1])}</small></div><div class="s">${t[2]}</div></div><div class="r2 lo"><div class="t">${esc(t[3])}<small>${esc(t[4])}</small></div><div class="s">${t[5]}</div></div></div>`).join('');
-
-const ATL=[
- ["Biggest blowout","Fins up (@batesb) 209.12 def. NY Jets (@BRAZO2FA) 42.90, a 166.22-point margin."],
- ["Best manager","@CoreyIsFat. Sleeper says the Bengals' lineup was 98% of perfect (181.16), good for a 178.16–102.92 win over New Orleans Saints!"],
- ["Tough luck","Da Bears (@imurfather) scored 185.66, the 6th-best score of the week, and still lost."],
- ["Overachiever","New York Giants (@Ruggs0Speed) beat their 66.94 projection by 87% with 125.10, then beat The Meatcutter by 19.50."],
- ["Below expectation","Denver Broncos (@OrderlyEric) missed their 186.39 projection by 28% and fell 153.62–133.72 to Pittsburgh Steelers."],
- ["Bench pain","@donovini left Ethan Burke (DE - BAL, 32 pts) on the bench in a 179.36–152.44 loss to The Cryptic Houston Texan."]];
-document.getElementById('atl').innerHTML=ATL.map(([k,v])=>`<li><span class="tag">${esc(k)}</span>${esc(v)}</li>`).join('');
-
-const WC=[
- {k:"afc",c:"AFC · #4 vs #5",a:[4,"The Cryptic Houston Texan","@CantCatchACase","8-4"],b:[5,"Patriots","@n284","10-2"]},
- {k:"nfc",c:"NFC · #2 vs #7",a:[2,"Team TagMeIfNeeded","@TagMeIfNeeded","10-2"],b:[7,"Rams","@KevinGreenSt","7-5"]},
- {k:"nfc",c:"NFC · #3 vs #6",a:[3,"Arizona Cardinals","@Emilauskas10","8-4"],b:[6,"Packers","@Blad3runn3r10","8-4"]}];
-const PROJ={};
-const tm=t=>`<div class="tm"><span class="sd">${t[0]}</span><span class="nm">${esc(t[1])}<small>${esc(t[2])}</small></span><span class="rc">${PROJ[t[1]]?`<b>${PROJ[t[1]]}</b>proj · `:''}${t[3]}</span></div>`;
-document.getElementById('wc').innerHTML=WC.map(g=>`<div class="m ${g.k}"><div class="cap">${g.c}</div>${tm(g.a)}${tm(g.b)}</div>`).join('');
-document.getElementById('wcnote').textContent="Week 14: Baltimore Ravens vs Pittsburgh Steelers, Denver Broncos vs Buffalo Bills, New Orleans Saints! vs Da Bears. Byes: Fins up and Detriot Lions.";
+const sh=n=>TK[n]||n;
+document.title=`MNFL 2.0 Week ${D.week} Recap`;
+$('nav').innerHTML=`<a href="#lead">Week ${esc(D.week)}</a>${D.preview?'<a href="#preview">Next week</a>':''}<a href="./">Bracket</a>`;
+$('sb').innerHTML=D.finals.map(([a,as,b,bs])=>`<div class="g"><div class="f">FINAL</div><div class="r w"><span>${esc(sh(a))}</span><span class="n">${esc(as)}</span></div><div class="r l"><span>${esc(sh(b))}</span><span class="n">${esc(bs)}</span></div></div>`).join('');
+$('kick').textContent=D.kicker;$('hl').textContent=D.headline;$('dek').textContent=D.dek;
+$('bodytext').innerHTML=D.body.map(p=>`<p>${esc(p)}</p>`).join('');
+const G=D.gotw;
+$('gotw').innerHTML=`<div class="hd"><span>FINAL · Week ${esc(D.week)}</span><b>${esc(G.label)}</b></div><div class="fr"><div><div class="tn">${esc(G.w.n)}<span class="rec">${esc(G.w.rec)}</span></div><div class="tu">${esc(G.w.u)}</div></div><div class="sc">${esc(G.w.s)}</div></div><div class="fr lo"><div><div class="tn">${esc(G.l.n)}</div><div class="tu">${esc(G.l.u)} · ${esc(G.l.rec)}</div></div><div class="sc">${esc(G.l.s)}</div></div><div class="ft">${esc(G.foot)}</div>`;
+if(D.playoffs){$('playoffs').hidden=false;$('poT').textContent=D.playoffs.title;
+ const pt=(t,lo)=>`<div class="tm${lo?' lo':''}"><span class="sd">${esc(t.seed)}</span><span class="nm">${esc(t.n)}<small>${esc(t.u)}</small></span><span class="rc"><b>${esc(t.s)}</b></span></div>`;
+ $('po').innerHTML=D.playoffs.games.map(g=>`<div class="m ${esc(g.k)}"><div class="cap">${esc(g.cap)}</div>${pt(g.w)}${pt(g.l,1)}<div class="res">${esc(g.res)}</div></div>`).join('');
+ $('poN').textContent=D.playoffs.note||'';}
+$('pl').innerHTML=D.performers.map(x=>`<div class="p"><div class="rk">${esc(x.rk)}</div><div class="nm">${esc(x.n)}</div><div class="pts">${esc(x.p)}<small>pts</small></div><div class="mt">${esc(x.pos)} · ${esc(x.m)}</div><div class="st">${esc(x.st)}</div></div>`).join('');
+const bx=g=>`<div class="box"><div class="cap">${esc(g.cap)}</div><div class="r2"><div class="t">${esc(g.w.n)}<small>${esc(g.w.sub)}</small></div><div class="s">${esc(g.w.s)}</div></div><div class="r2 lo"><div class="t">${esc(g.l.n)}<small>${esc(g.l.sub)}</small></div><div class="s">${esc(g.l.s)}</div></div></div>`;
+$('thT').textContent=D.thrillers.title;$('thr').innerHTML=D.thrillers.games.map(bx).join('');$('thN').textContent=D.thrillers.note||'';
+if(D.spotlight){$('spT').textContent=D.spotlight.title;$('spG').innerHTML=D.spotlight.game?bx(D.spotlight.game):'';$('spP').textContent=D.spotlight.text;}else{$('spot').hidden=true}
+$('atl').innerHTML=D.around.map(([k,v])=>`<li><span class="tag">${esc(k)}</span>${esc(v)}</li>`).join('');
+if(D.preview){$('pvT').textContent=D.preview.title;
+ const tm=t=>`<div class="tm"><span class="sd">${esc(t.seed)}</span><span class="nm">${esc(t.n)}<small>${esc(t.u)}</small></span><span class="rc">${t.proj?`<b>${esc(t.proj)}</b>proj · `:''}${esc(t.rec)}</span></div>`;
+ $('wc').innerHTML=D.preview.games.map(g=>`<div class="m ${esc(g.k)}"><div class="cap">${esc(g.cap)}</div>${tm(g.a)}${tm(g.b)}</div>`).join('');
+ $('pvN').innerHTML=(D.preview.notes||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('');}else{$('preview').hidden=true}
+$('foot').textContent=D.footer;
 }
 </script>
 </body>
