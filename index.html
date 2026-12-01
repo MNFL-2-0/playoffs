@@ -62,6 +62,7 @@ h2{font-size:30px;margin-bottom:10px}
 .note h3{font-size:20px;margin-bottom:4px}
 .note p{margin:0;font-size:15px}
 .mob{display:none}
+.sbd{display:flex;align-items:center}
 .wk{display:block;font-size:12px;font-weight:600;padding:4px 10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .wkcol h3{font-size:24px;margin-bottom:8px}
@@ -155,11 +156,12 @@ const desk=[
  col('Wild Card · Wk 13–14',`<div class="conf">AFC</div>`+wc(AFC),'afc desk'),
  col('Divisional · Wk 15',div(AFC),'afc desk'),
  col('AFC Championship · Wk 16',conf('AFC'),'afc desk'),
- `<div class="desk" style="display:flex;align-items:center">${sb}</div>`,
+ `<div class="desk sbd">${sb}</div>`,
  col('NFC Championship · Wk 16',conf('NFC'),'nfc desk'),
  col('Divisional · Wk 15',div(NFC),'nfc desk'),
  col('Wild Card · Wk 13–14',`<div class="conf" style="text-align:right">NFC</div>`+wc(NFC),'nfc desk')].join('');
-const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div><div class="rnd"><div class="colhead" style="text-align:left">Wild Card · Weeks 13–14</div><div class="grid">${wc(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">Divisional · Week 15</div><div class="grid">${div(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">${L} Championship · Week 16</div><div class="grid">${conf(L)}</div></div></div>`;
+const wcByWeek=c=>{const w=WK[c===AFC?'afc':'nfc'];return [[1,6],[2,5],[3,4]].map(([a,b],i)=>({w:w[i+1],h:game(c[a],c[b],w[i+1])})).sort((x,y)=>x.w-y.w).map(x=>x.h).join('')};
+const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div><div class="rnd"><div class="colhead" style="text-align:left">Wild Card · Weeks 13–14</div><div class="grid">${wcByWeek(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">Divisional · Week 15</div><div class="grid">${div(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">${L} Championship · Week 16</div><div class="grid">${conf(L)}</div></div></div>`;
 document.getElementById('bracket').innerHTML=desk+mob(AFC,'afc','AFC')+mob(NFC,'nfc','NFC')+`<div class="mob">${sb}</div>`;
 const table=(c,k,L)=>`<div class="${k}"><h2>${L} seeds</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Points for</th></tr></thead><tbody>${c.map(t=>`<tr><td class="s">${t.s}</td><td><b>${esc(t.n)}</b> <span class="how">@${esc(t.u)}</span><br><span class="how">${esc(t.how)}</span></td><td class="n">${t.r}</td><td class="n">${t.pf}</td></tr>`).join('')}</tbody></table></div><p class="out">${esc(OUT[k])}</p></div>`;
 document.getElementById('tables').innerHTML=table(AFC,'afc','AFC')+table(NFC,'nfc','NFC');
