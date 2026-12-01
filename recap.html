@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNFL 2.0 Week 12 Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sports, a league news desk
+   IDEA a sports-network recap page: black masthead, live-style scoreboard strip, lead story with the big final
+   PICTURE the lead final score card (Lions 262.40 vs Bears 185.66) beside the headline
+   COLOUR white ground, near-black ink, broadcast red #d50a0a, AFC/NFC red and navy for seeds
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: masthead, scoreboard strip, lead story left with score card right, then sections in two columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f13);--ink:light-dark(#121212,#eef0f3);--mute:light-dark(#5b6170,#9aa2b2);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#f4f5f7,#161a22);--red:light-dark(#d50a0a,#ff4b4b);--bar:#0b0b0d;--strip:#1c1f26;--afc:light-dark(#c8102e,#ff5a6e);--nfc:light-dark(#013369,#6ea8ff);--gold:light-dark(#9a6b00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.cond,h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em;margin:0}
+.top{background:var(--bar);color:#fff;border-bottom:4px solid #d50a0a;padding-block:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1;text-transform:uppercase}
+.logo span{background:#d50a0a;padding:2px 8px;margin-left:6px;font-size:18px;vertical-align:3px}
+.nav{display:flex;gap:16px;font-weight:600;font-size:15px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.strip{background:var(--strip);color:#fff;padding-block:10px}
+.sb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.g{flex:none;width:172px;scroll-snap-align:start;background:#262a33;border-radius:6px;padding:7px 10px;font-size:14px}
+.g .f{font-size:12px;font-weight:700;color:#c9ced8;margin-bottom:3px}
+.g .r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.g .r span:first-child{overflow:hidden;text-overflow:ellipsis}
+.g .l{color:#9aa2b2}.g .w{font-weight:700}
+.g .n{font-variant-numeric:tabular-nums}
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;padding-block:28px 8px;align-items:start}
+.kick{color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;line-height:1.02}
+.dek{font-size:19px;color:var(--mute);margin:12px 0 14px;max-width:60ch}
+.body p{margin:0 0 12px;max-width:66ch}
+.by{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.final{background:var(--bar);color:#fff;border-radius:10px;overflow:hidden}
+.final .hd{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:10px 16px;background:#1c1f26}
+.final .hd b{color:#ff4b4b}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #23272f}
+.fr .tn{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;line-height:1.05}
+.fr .tu{font-size:13px;color:#9aa2b2}
+.fr .sc{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,5vw,48px);font-variant-numeric:tabular-nums;line-height:1}
+.fr.lo .sc,.fr.lo .tn{color:#8a92a3}
+.fr .rec{display:inline-block;font-size:12px;font-weight:700;background:#d50a0a;color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:4px}
+.final .ft{font-size:13px;color:#c9ced8;padding:10px 16px 14px;border-top:1px solid #23272f}
+section{padding-block:22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sh h2{font-size:28px;font-weight:800}
+.sh a{font-size:14px;font-weight:600;color:var(--red);text-decoration:none}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.p{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.p .rk{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--red)}
+.p .nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:23px;line-height:1.05}
+.p .pts{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:1;grid-row:2/4;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
+.p .pts small{display:block;font-size:13px;font-weight:600;color:var(--mute);text-align:right}
+.p .mt{font-size:14px;color:var(--mute)}
+.p .st{grid-column:1/-1;font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.story h3{font-size:24px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.story p{margin:0 0 10px}
+.box{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.box .r2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 12px;align-items:center}
+.box .r2+.r2{border-top:1px solid var(--line)}
+.box .r2 .t{font-weight:600}.box .r2 .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.box .r2 .s{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.box .r2.lo .s,.box .r2.lo .t{color:var(--mute)}
+.box .cap{font-size:13px;font-weight:700;background:var(--card);padding:6px 12px;border-bottom:1px solid var(--line)}
+.atl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.atl li{border-bottom:1px solid var(--line);padding:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:2px}
+:root .tag{color:var(--bg)}
+.wc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.m{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.m .cap{font-size:13px;font-weight:700;padding:6px 12px;color:#fff}
+.m.afc .cap{background:#c8102e}.m.nfc .cap{background:#013369}
+.m .tm{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px}
+.m .tm+.tm{border-top:1px solid var(--line)}
+.m .sd{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px}
+.m.afc .sd{color:var(--afc)}.m.nfc .sd{color:var(--nfc)}
+.m .nm{font-weight:600;line-height:1.2}.m .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.m .rc{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.m .rc b{display:block;color:var(--ink);font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.lead,.two{grid-template-columns:minmax(0,1fr)}.pl,.wc{grid-template-columns:minmax(0,1fr)}.atl{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:900px){.pl,.wc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="top pad"><div class="wrap">
+  <div class="logo">MNFL 2.0<span>Recap</span></div>
+  <nav class="nav"><a href="#lead">Week 12</a><a href="#wildcard">Wild Card</a><a href="./">Bracket</a></nav>
+</div></header>
+
+<div class="strip pad"><div class="wrap"><div class="sb" id="sb" aria-label="Week 12 final scores"></div></div></div>
+
+<main class="pad"><div class="wrap">
+
+<article class="lead" id="lead">
+  <div>
+    <div class="kick">Week 12 · Regular season finale</div>
+    <h1>Lions finish 12-0 with the week's top score</h1>
+    <p class="dek">Detriot Lions (@Winch98) put up 262.40, the most of Week 12, and beat Da Bears 262.40–185.66 to close the regular season unbeaten.</p>
+    <div class="body">
+      <p>The Lions' 262.40 was 40.56 ahead of the next-best score, Arizona Cardinals' 221.84. Da Bears' 185.66 was the 6th-best score of the week, the highest in a loss. The game's 448.06 combined points were the most of any matchup.</p>
+      <p>The Lions take the NFC #1 seed and a Wild Card bye into the playoffs. Fins up hold the AFC #1 seed after a 209.12–42.90 win over NY Jets, the week's biggest blowout.</p>
+    </div>
+    <div class="by">MNFL 2.0 League Desk · Final scores from Sleeper</div>
+  </div>
+  <aside class="final" aria-label="Game of the week final">
+    <div class="hd"><span>FINAL · Week 12</span><b>GAME OF THE WEEK</b></div>
+    <div class="fr"><div><div class="tn">Detriot Lions<span class="rec">12-0</span></div><div class="tu">@Winch98</div></div><div class="sc">262.40</div></div>
+    <div class="fr lo"><div><div class="tn">Da Bears</div><div class="tu">@imurfather · 9-3</div></div><div class="sc">185.66</div></div>
+    <div class="ft">Margin 76.74 · 448.06 combined, the most of any game</div>
+  </aside>
+</article>
+
+<section>
+  <div class="sh"><h2>Top performers</h2></div>
+  <div class="pl" id="pl"></div>
+</section>
+
+<section>
+  <div class="two">
+    <div class="story">
+      <div class="sh"><h2>Thrillers</h2></div>
+      <div id="thr"></div>
+      <p class="note">Every game decided by under 10 points. Next closest: Patriots 182.10 def. SAN DIEGO Chargers 169.34 (12.76).</p>
+    </div>
+    <div class="story">
+      <div class="sh"><h2>First win</h2></div>
+      <div class="box"><div class="cap">FINAL</div>
+        <div class="r2"><div class="t">MINNESOTA VIKINGS<small>@Lochmann20 · 1-11</small></div><div class="s">66.84</div></div>
+        <div class="r2 lo"><div class="t">Atlanta Falcons<small>@ConceptX · 0-12</small></div><div class="s">48.02</div></div>
+      </div>
+      <p>The MINNESOTA VIKINGS came into the finale 0-11 and won with 66.84, the lowest winning score of the week (29th of 32). Atlanta Falcons and Las Vegas Raiders both finish 0-12.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>Around the league</h2></div>
+  <ul class="atl" id="atl"></ul>
+</section>
+
+<section id="wildcard">
+  <div class="sh"><h2>Wild Card · Week 13</h2><a href="./">Full bracket</a></div>
+  <div class="wc" id="wc"></div>
+  <p class="note" id="wcnote"></p>
+  <p class="note">Week 13 projections will appear here once Sleeper posts them.</p>
+</section>
+
+</div></main>
+
+<footer class="pad"><div class="wrap">Test edition. Scores and records from Sleeper, final through Week 12. Seeds and the Wild Card schedule follow the MNFL 2.0 playoff bracket.</div></footer>
+
+<script>
+{
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FIN=[
+ ["Detriot Lions","262.40","Da Bears","185.66"],["Arizona Cardinals","221.84","Commanders","169.80"],["Tennessee Titans","219.30","Jaguars","118.44"],
+ ["Team TagMeIfNeeded","211.32","Philadephia Eagles","171.88"],["Fins up","209.12","NY Jets","42.90"],["Patriots","182.10","SAN DIEGO Chargers","169.34"],
+ ["Kansas City Chiefs","181.24","Buffalo Bills","151.84"],["The Cryptic Houston Texan","179.36","Baltimore Ravens","152.44"],["Cincinatti Bengals","178.16","New Orleans Saints!","102.92"],
+ ["San Francisco 49ers","164.20","Seattle Seahawks","158.14"],["Pittsburgh Steelers","153.62","Denver Broncos","133.72"],["Tampa Bay Buccaneers","138.20","Carolina Panthers","132.02"],
+ ["Packers","133.52","Rams","111.10"],["New York Giants","125.10","The Meatcutter","105.60"],["browns","75.50","Las Vegas Raiders","48.20"],["MINNESOTA VIKINGS","66.84","Atlanta Falcons","48.02"]];
+const TK={"Detriot Lions":"Lions","Da Bears":"Bears","Arizona Cardinals":"Cardinals","Commanders":"Commanders","Tennessee Titans":"Titans","Jaguars":"Jaguars","Team TagMeIfNeeded":"TagMe","Philadephia Eagles":"Eagles","Fins up":"Fins up","NY Jets":"Jets","Patriots":"Patriots","SAN DIEGO Chargers":"Chargers","Kansas City Chiefs":"Chiefs","Buffalo Bills":"Bills","The Cryptic Houston Texan":"Texan","Baltimore Ravens":"Ravens","Cincinatti Bengals":"Bengals","New Orleans Saints!":"Saints","San Francisco 49ers":"49ers","Seattle Seahawks":"Seahawks","Pittsburgh Steelers":"Steelers","Denver Broncos":"Broncos","Tampa Bay Buccaneers":"Buccaneers","Carolina Panthers":"Panthers","Packers":"Packers","Rams":"Rams","New York Giants":"Giants","The Meatcutter":"Meatcutter","browns":"browns","Las Vegas Raiders":"Raiders","MINNESOTA VIKINGS":"Vikings","Atlanta Falcons":"Falcons"};
+document.getElementById('sb').innerHTML=FIN.map(([a,as,b,bs])=>`<div class="g"><div class="f">FINAL</div><div class="r w"><span>${esc(TK[a])}</span><span class="n">${as}</span></div><div class="r l"><span>${esc(TK[b])}</span><span class="n">${bs}</span></div></div>`).join('');
+
+const PL=[
+ {rk:"Player of the Week",n:"Jahmyr Gibbs",pos:"RB · DET",m:"@TerroristOC · Commanders",p:"48.2",st:"21 CAR, 205 YD, 3 TD, 5/5 REC, 47 YD"},
+ {rk:"Runner-up",n:"DeVonta Smith",pos:"WR · PHI",m:"@LakFC88 · Tennessee Titans",p:"43",st:"11/14 REC, 200 YD, 2 TD"},
+ {rk:"Runner-up",n:"Carson Schwesinger",pos:"LB · CLE",m:"@imurfather · Da Bears",p:"42",st:"2 SACK, 14 TKL, 2 QB HIT, 1 PD"}];
+document.getElementById('pl').innerHTML=PL.map(x=>`<div class="p"><div class="rk">${x.rk}</div><div class="nm">${esc(x.n)}</div><div class="pts">${x.p}<small>pts</small></div><div class="mt">${esc(x.pos)} · ${esc(x.m)}</div><div class="st">${esc(x.st)}</div></div>`).join('');
+
+const THR=[["San Francisco 49ers","@AllstarIsaac · 5-7","164.20","Seattle Seahawks","@kyleturf · 6-6","158.14","6.06"],["Tampa Bay Buccaneers","@kingsi · 5-7","138.20","Carolina Panthers","@KyberNFOS · 2-10","132.02","6.18"]];
+document.getElementById('thr').innerHTML=THR.map(t=>`<div class="box"><div class="cap">FINAL · margin ${t[6]}</div><div class="r2"><div class="t">${esc(t[0])}<small>${esc(t[1])}</small></div><div class="s">${t[2]}</div></div><div class="r2 lo"><div class="t">${esc(t[3])}<small>${esc(t[4])}</small></div><div class="s">${t[5]}</div></div></div>`).join('');
+
+const ATL=[
+ ["Biggest blowout","Fins up (@batesb) 209.12 def. NY Jets (@BRAZO2FA) 42.90, a 166.22-point margin."],
+ ["Best manager","@CoreyIsFat. Sleeper says the Bengals' lineup was 98% of perfect (181.16), good for a 178.16–102.92 win over New Orleans Saints!"],
+ ["Tough luck","Da Bears (@imurfather) scored 185.66, the 6th-best score of the week, and still lost."],
+ ["Overachiever","New York Giants (@Ruggs0Speed) beat their 66.94 projection by 87% with 125.10, then beat The Meatcutter by 19.50."],
+ ["Below expectation","Denver Broncos (@OrderlyEric) missed their 186.39 projection by 28% and fell 153.62–133.72 to Pittsburgh Steelers."],
+ ["Bench pain","@donovini left Ethan Burke (DE - BAL, 32 pts) on the bench in a 179.36–152.44 loss to The Cryptic Houston Texan."]];
+document.getElementById('atl').innerHTML=ATL.map(([k,v])=>`<li><span class="tag">${esc(k)}</span>${esc(v)}</li>`).join('');
+
+const WC=[
+ {k:"afc",c:"AFC · #4 vs #5",a:[4,"The Cryptic Houston Texan","@CantCatchACase","8-4"],b:[5,"Patriots","@n284","10-2"]},
+ {k:"nfc",c:"NFC · #2 vs #7",a:[2,"Team TagMeIfNeeded","@TagMeIfNeeded","10-2"],b:[7,"Rams","@KevinGreenSt","7-5"]},
+ {k:"nfc",c:"NFC · #3 vs #6",a:[3,"Arizona Cardinals","@Emilauskas10","8-4"],b:[6,"Packers","@Blad3runn3r10","8-4"]}];
+const PROJ={};
+const tm=t=>`<div class="tm"><span class="sd">${t[0]}</span><span class="nm">${esc(t[1])}<small>${esc(t[2])}</small></span><span class="rc">${PROJ[t[1]]?`<b>${PROJ[t[1]]}</b>proj · `:''}${t[3]}</span></div>`;
+document.getElementById('wc').innerHTML=WC.map(g=>`<div class="m ${g.k}"><div class="cap">${g.c}</div>${tm(g.a)}${tm(g.b)}</div>`).join('');
+document.getElementById('wcnote').textContent="Week 14: Baltimore Ravens vs Pittsburgh Steelers, Denver Broncos vs Buffalo Bills, New Orleans Saints! vs Da Bears. Byes: Fins up and Detriot Lions.";
+}
+</script>
+</body>
+</html>
