@@ -63,6 +63,26 @@ h2{font-size:30px;margin-bottom:10px}
 .note p{margin:0;font-size:15px}
 .mob{display:none}
 .sbd{display:flex;align-items:center}
+.mh,.mb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.95fr);column-gap:18px}
+.mh{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.mb{margin-bottom:22px;min-height:300px}
+.mc{display:flex;flex-direction:column}
+.mg{flex:1 1 0;display:flex;flex-direction:column;position:relative}
+.ms{flex:1 1 0;display:flex;align-items:center;padding:5px 0;position:relative}
+.ms>.bx{width:100%}
+.mc:not(:last-child) .mg::after{content:"";position:absolute;right:-9px;top:25%;bottom:25%;width:9px;border:2px solid var(--mute);border-left:0;border-radius:0 6px 6px 0;opacity:.55}
+.mc:last-child .mg::after{display:none}
+.mc+.mc .ms::before{content:"";position:absolute;left:-9px;top:50%;width:9px;border-top:2px solid var(--mute);opacity:.55}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px}
+.afc .bx{border-left:3px solid var(--afc)}.nfc .bx{border-left:3px solid var(--nfc)}
+.bw{display:block;font-size:12px;font-weight:600;padding:2px 7px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.bt{display:flex;gap:6px;padding:4px 7px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
+.bt+.bt{border-top:1px solid var(--line)}
+.bt b{font-family:"Saira Condensed",sans-serif;font-weight:800;flex:none;width:.9em}
+.afc .bt b{color:var(--afc)}.nfc .bt b{color:var(--nfc)}
+.bx.by{background:var(--goldbg)}.bx.by .bw{color:var(--gold);background:transparent}
+.bq{padding:8px 7px;color:var(--mute);font-style:italic;font-size:12px;line-height:1.25;text-align:center}
+.rs{font-size:13px;color:var(--mute);margin:-12px 0 16px}
 .wk{display:block;font-size:12px;font-weight:600;padding:4px 10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .wkcol h3{font-size:24px;margin-bottom:8px}
@@ -161,7 +181,14 @@ const desk=[
  col('Divisional · Wk 15',div(NFC),'nfc desk'),
  col('Wild Card · Wk 13–14',`<div class="conf" style="text-align:right">NFC</div>`+wc(NFC),'nfc desk')].join('');
 const wcByWeek=c=>{const w=WK[c===AFC?'afc':'nfc'];return [[1,6],[2,5],[3,4]].map(([a,b],i)=>({w:w[i+1],h:game(c[a],c[b],w[i+1])})).sort((x,y)=>x.w-y.w).map(x=>x.h).join('')};
-const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div><div class="rnd"><div class="colhead" style="text-align:left">Wild Card · Weeks 13–14</div><div class="grid">${wcByWeek(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">Divisional · Week 15</div><div class="grid">${div(c)}</div></div><div class="rnd"><div class="colhead" style="text-align:left">${L} Championship · Week 16</div><div class="grid">${conf(L)}</div></div></div>`;
+const SH={"Fins up":"Fins up","Baltimore Ravens":"Ravens","Denver Broncos":"Broncos","The Cryptic Houston Texan":"Texan","Patriots":"Patriots","Buffalo Bills":"Bills","Pittsburgh Steelers":"Steelers","Detriot Lions":"Lions","Team TagMeIfNeeded":"TagMe","Arizona Cardinals":"Cardinals","New Orleans Saints!":"Saints","Da Bears":"Bears","Packers":"Packers","Rams":"Rams"};
+const bt=t=>`<div class="bt"><b>${t.s}</b><span>${esc(SH[t.n]||t.n)}</span></div>`;
+const bg=(a,b,w)=>`<div class="bx"><span class="bw">Wk ${w}</span>${bt(a)}${bt(b)}</div>`;
+const bb=t=>`<div class="bx by"><span class="bw">Bye</span>${bt(t)}</div>`;
+const bq=(h,x)=>`<div class="bx"><span class="bw">${h}</span><div class="bq">${x}</div></div>`;
+const ms=x=>`<div class="ms">${x}</div>`;
+const mini=(c,k,L)=>{const w=WK[k];return `<div class="mh"><span>Wild Card</span><span>Divisional</span><span>${L} title</span></div><div class="mb"><div class="mc"><div class="mg">${ms(bb(c[0]))}${ms(bg(c[3],c[4],w[3]))}</div><div class="mg">${ms(bg(c[1],c[6],w[1]))}${ms(bg(c[2],c[5],w[2]))}</div></div><div class="mc"><div class="mg">${ms(bq('Wk 15','#1 vs lowest seed left'))}${ms(bq('Wk 15','Other two winners'))}</div></div><div class="mc"><div class="mg">${ms(bq('Wk 16','Winner to the Super Bowl'))}</div></div></div>`};
+const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div>${mini(c,k,L)}<p class="rs">Re-seeded after the Wild Card round: the #1 seed always plays the lowest seed left.</p><div class="rnd"><div class="colhead" style="text-align:left">Wild Card games</div><div class="grid">${wcByWeek(c)}</div></div></div>`;
 document.getElementById('bracket').innerHTML=desk+mob(AFC,'afc','AFC')+mob(NFC,'nfc','NFC')+`<div class="mob">${sb}</div>`;
 const table=(c,k,L)=>`<div class="${k}"><h2>${L} seeds</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Points for</th></tr></thead><tbody>${c.map(t=>`<tr><td class="s">${t.s}</td><td><b>${esc(t.n)}</b> <span class="how">@${esc(t.u)}</span><br><span class="how">${esc(t.how)}</span></td><td class="n">${t.r}</td><td class="n">${t.pf}</td></tr>`).join('')}</tbody></table></div><p class="out">${esc(OUT[k])}</p></div>`;
 document.getElementById('tables').innerHTML=table(AFC,'afc','AFC')+table(NFC,'nfc','NFC');
