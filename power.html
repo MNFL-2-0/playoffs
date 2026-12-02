@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNFL 2.0 Power Rankings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sports, a league news desk
+   IDEA a sports-network power rankings page: black masthead, ranked lists by conference, award race boards
+   PICTURE the two conference ranking boards side by side, red AFC and navy NFC, power score bars
+   COLOUR white ground, near-black ink, broadcast red #d50a0a, AFC red and NFC navy, gold for race leaders
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: masthead, headline, AFC and NFC boards side by side, then offense/defense, managers, award races in grids; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f13);--ink:light-dark(#121212,#eef0f3);--mute:light-dark(#5b6170,#9aa2b2);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#f4f5f7,#161a22);--red:light-dark(#d50a0a,#ff4b4b);--bar:#0b0b0d;--afc:light-dark(#c8102e,#ff5a6e);--nfc:light-dark(#013369,#6ea8ff);--gold:light-dark(#9a6b00,#f2c14e);--goldbg:light-dark(#fff4d6,#2a2312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;letter-spacing:-.005em}
+.top{background:var(--bar);color:#fff;border-bottom:4px solid #d50a0a;padding-block:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1;text-transform:uppercase}
+.logo span{background:#d50a0a;padding:2px 8px;margin-left:6px;font-size:18px;vertical-align:3px}
+.nav{display:flex;gap:16px;font-weight:600;font-size:15px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.hero{padding-block:26px 6px}
+.kick{color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.02;max-width:20ch}
+.dek{font-size:18px;color:var(--mute);margin:10px 0 0;max-width:68ch}
+section{padding-block:20px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.sh h2{font-size:28px;font-weight:800}
+.sh span{font-size:13px;color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.board h3{font-size:24px;font-weight:800;padding:8px 12px;color:#fff;border-radius:6px 6px 0 0}
+.board.afc h3{background:#c8102e}.board.nfc h3{background:#013369}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.row .rk{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;text-align:center}
+.afc .row .rk{color:var(--afc)}.nfc .row .rk{color:var(--nfc)}
+.row .tn{font-weight:700;line-height:1.2}
+.row .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.row .meta b{color:var(--ink);font-weight:600}
+.pw{text-align:right;white-space:nowrap}
+.pw .v{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.pw .bar{width:72px;height:6px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.pw .bar i{display:block;height:100%;background:currentColor}
+.afc .pw .bar i{background:var(--afc)}.nfc .pw .bar i{background:var(--nfc)}
+.list{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px}
+.li+.li{border-top:1px solid var(--line)}
+.li .n{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;text-align:center;color:var(--mute);white-space:nowrap}
+.li .t{font-weight:700;line-height:1.2}.li .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.li .s{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.li .s b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.li .s small{font-size:13px;color:var(--mute)}
+.hbar{grid-column:2/-1;height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:-4px}
+.hbar i{display:block;height:100%;background:var(--red)}
+.race{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.race .hd{background:var(--bar);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.race .hd h3{font-size:24px;font-weight:800}
+.race .hd span{font-size:12px;font-weight:700;color:#ff4b4b}
+.lead{background:var(--goldbg);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.lead .tag{font-size:12px;font-weight:700;color:var(--gold)}
+.lead .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1.05}
+.lead .sub{font-size:14px;color:var(--mute)}
+.lead .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:40px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.lead .big small{display:block;font-size:13px;font-family:Barlow,sans-serif;font-weight:600;color:var(--mute)}
+.gap{color:var(--red);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:15px}
+.how h3{font-size:20px;font-weight:700;margin-bottom:2px}.how p{margin:0;color:var(--mute)}
+pre#out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--card);padding:12px;border-radius:8px}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.two,.four{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top pad"><div class="wrap">
+  <div class="logo">MNFL 2.0<span>Power</span></div>
+  <nav class="nav"><a href="#rankings">Rankings</a><a href="#races">Award races</a><a href="recap.html">Recap</a><a href="./">Bracket</a></nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+<div class="hero">
+  <div class="kick" id="kick">Power Rankings</div>
+  <h1 id="hl">Power Rankings</h1>
+  <p class="dek" id="dek"></p>
+</div>
+
+<section id="rankings"><div class="two">
+  <div class="board afc"><h3>AFC</h3><div id="afc"></div></div>
+  <div class="board nfc"><h3>NFC</h3><div id="nfc"></div></div>
+</div></section>
+
+<section><div class="two">
+  <div><div class="sh"><h2>Top 5 offenses</h2><span>QB · RB · WR · TE starters</span></div><div class="list" id="off"></div></div>
+  <div><div class="sh"><h2>Top 5 defenses</h2><span>DL · LB · DB starters</span></div><div class="list" id="def"></div></div>
+</div></section>
+
+<section><div class="sh"><h2>Top league managers</h2><span>Lineup efficiency</span></div><div class="list" id="eff"></div>
+<p class="note">Efficiency = points scored ÷ points from the best possible lineup each week, using the same lineup rules as Sleeper's weekly "Best Manager" card.</p></section>
+
+<section id="races"><div class="sh"><h2>Award races</h2><span id="racesub"></span></div>
+  <div class="four">
+    <div class="race" id="opoy"></div>
+    <div class="race" id="dpoy"></div>
+    <div class="race" id="mvm"></div>
+    <div class="race" id="imp"></div>
+  </div>
+  <p class="note">Every race is still running. Winners will be announced at the end of the season.</p>
+</section>
+
+<section><div class="sh"><h2>How it's calculated</h2></div>
+<div class="how">
+  <div><h3>Power score</h3><p>50% season all-play record (how a team's score each week ranks against all 31 others), 25% actual win percentage, 25% all-play record over the last 3 weeks. Ranked within each conference.</p></div>
+  <div><h3>Player awards</h3><p>OPOY and DPOY count fantasy points scored while in an MNFL starting lineup. Offense is QB, RB, WR and TE; defense is DL, LB and DB. Kickers aren't included.</p></div>
+  <div><h3>Manager awards</h3><p>Most Valuable Manager averages each team's league rank in wins, points for and lineup efficiency (100 = first in all three). Most Improved compares win % with last season's MNFL regular season (ties count as half a win); new managers aren't eligible.</p></div>
+</div>
+<p class="note">Sleeper doesn't keep a history of taxi squads, so a team with productive taxi-squad players may show slightly lower lineup efficiency.</p>
+</section>
+<pre id="out" hidden></pre>
+</div></main>
+<footer class="pad"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=x=>(+x).toFixed(2);
+const tieRanks=(vals)=>vals.map((v,i)=>{const first=vals.indexOf(v);const cnt=vals.filter(x=>x===v).length;return (cnt>1?'T-':'')+(first+1)});
+
+function render(D){
+ $('kick').textContent=`Power Rankings · Through Week ${D.week}`;
+ const a=D.afc[0],n=D.nfc[0];
+ $('hl').textContent=`${n.n} lead the NFC; ${a.n} top the AFC`;
+ $('dek').textContent=`${n.n} (${n.rec}) and ${a.n} (${a.rec}) sit No. 1 in their conferences after Week ${D.week}. Rankings blend all-play record, actual record and recent form.`;
+ const board=L=>L.map(t=>`<div class="row"><div class="rk">${t.rk}</div><div><div class="tn">${esc(t.n)}</div><div class="meta">@${esc(t.u)} · <b>${esc(t.rec)}</b> · ${esc(t.pf)} PF (#${esc(t.pfrk)}) · All-play ${esc(t.ap)} · Last 3: ${esc(t.l3)}</div></div><div class="pw"><div class="v">${esc(t.pw)}</div><div class="bar"><i style="width:${Math.max(2,Math.min(100,+t.pw))}%"></i></div></div></div>`).join('');
+ $('afc').innerHTML=board(D.afc);$('nfc').innerHTML=board(D.nfc);
+ const bars=(L,unit)=>{const mx=+L[0][2];return L.map((r,i)=>`<div class="li"><div class="n">${i+1}</div><div class="t">${esc(r[0])}<small>@${esc(r[1])}</small></div><div class="s"><b>${esc(r[2])}</b><small>${esc(r[3])} ${unit}</small></div><div class="hbar"><i style="width:${(100*+r[2]/mx).toFixed(1)}%"></i></div></div>`).join('')};
+ $('off').innerHTML=bars(D.off,'per game');$('def').innerHTML=bars(D.def,'per game');
+ const er=tieRanks(D.eff.map(r=>r[2]));
+ $('eff').innerHTML=D.eff.map((r,i)=>`<div class="li"><div class="n">${er[i]}</div><div class="t">${esc(r[0])}<small>@${esc(r[1])} · ${esc(r[5])} · ${esc(r[3])} of a possible ${esc(r[4])}</small></div><div class="s"><b>${esc(r[2])}%</b><small>efficiency</small></div></div>`).join('');
+ $('racesub').textContent=`Through Week ${D.week}`;
+ const race=(el,title,lead,rest)=>{$(el).innerHTML=`<div class="hd"><h3>${title}</h3><span>RACE · WK ${D.week}</span></div>${lead}${rest}`};
+ const pl=(L,lbl)=>{const r=tieRanks(L.map(p=>p[3]));const top=L[0];return [`<div class="lead"><div><div class="tag">LEADER</div><div class="nm">${esc(top[0])}</div><div class="sub">${esc(top[1])} · ${esc(top[2])} · ${esc(top[5])} (@${esc(top[6])}) · ${esc(top[4])} starts</div></div><div class="big">${esc(top[3])}<small>pts</small></div></div>`,
+  `<div>${L.slice(1).map((p,i)=>`<div class="li"><div class="n">${r[i+1]}</div><div class="t">${esc(p[0])}<small>${esc(p[1])} · ${esc(p[2])} · ${esc(p[5])} (@${esc(p[6])})</small></div><div class="s"><b>${esc(p[3])}</b><small class="gap">−${f2(+top[3]-+p[3])}</small></div></div>`).join('')}</div>`]};
+ race('opoy','Offensive Player of the Year',...pl(D.opoy));
+ race('dpoy','Defensive Player of the Year',...pl(D.dpoy));
+ const mr=tieRanks(D.mvm.map(m=>m[2]));const m0=D.mvm[0];
+ race('mvm','Most Valuable Manager',`<div class="lead"><div><div class="tag">LEADER</div><div class="nm">@${esc(m0[1])}</div><div class="sub">${esc(m0[0])} · ${esc(m0[3])} · ${esc(m0[4])} PF · ${esc(m0[5])}% efficiency</div></div><div class="big">${esc(m0[2])}<small>MVM score</small></div></div>`,
+  `<div>${D.mvm.slice(1).map((m,i)=>`<div class="li"><div class="n">${mr[i+1]}</div><div class="t">@${esc(m[1])}<small>${esc(m[0])} · ${esc(m[3])} · ${esc(m[4])} PF · ${esc(m[5])}%</small></div><div class="s"><b>${esc(m[2])}</b><small class="gap">−${(+m0[2]-+m[2]).toFixed(1)}</small></div></div>`).join('')}</div>`);
+ const ir=tieRanks(D.imp.map(m=>m.dl));const i0=D.imp[0];
+ race('imp','Most Improved Manager',`<div class="lead"><div><div class="tag">LEADER</div><div class="nm">@${esc(i0.u)}</div><div class="sub">${esc(i0.n)} · ${esc(i0.r25)} last season → ${esc(i0.r26)} this season</div></div><div class="big">+${esc(i0.dl)}<small>win % points</small></div></div>`,
+  `<div>${D.imp.slice(1).map((m,i)=>`<div class="li"><div class="n">${ir[i+1]}</div><div class="t">@${esc(m.u)}<small>${esc(m.n)} · ${esc(m.r25)} → ${esc(m.r26)}</small></div><div class="s"><b>+${esc(m.dl)}</b><small class="gap">−${(+i0.dl-+m.dl).toFixed(1)}</small></div></div>`).join('')}</div>`);
+ $('foot').textContent=`Data from Sleeper, through Week ${D.week}. ${D.impN} of 32 managers also managed in the 2025 MNFL season.`;
+}
+
+async function build(){
+ const L='1315008633502695424';const g=u=>fetch('https://api.sleeper.app/v1/'+u).then(r=>r.json());
+ const lg=await g('league/'+L);const P25=lg.previous_league_id;const W=lg.settings.last_scored_leg;
+ const [P,users,rosters,u25,r25]=await Promise.all([g('players/nfl'),g('league/'+L+'/users'),g('league/'+L+'/rosters'),g('league/'+P25+'/users'),g('league/'+P25+'/rosters')]);
+ const ms=await Promise.all([...Array(W)].map((_,i)=>g('league/'+L+'/matchups/'+(i+1))));
+ const um={};users.forEach(u=>um[u.user_id]=u);
+ const owned=new Set(rosters.map(r=>r.owner_id).filter(Boolean));const spare=users.filter(u=>!owned.has(u.user_id));
+ const T={};rosters.forEach(r=>{let u=um[r.owner_id];if(!u&&spare.length===1)u=spare[0];u=u||{};const s=r.settings;T[r.roster_id]={rid:r.roster_id,uid:u.user_id,u:u.display_name,n:((u.metadata&&u.metadata.team_name)||('Team '+u.display_name)).trim(),conf:s.division<=4?'AFC':'NFC',w:s.wins,l:s.losses,pf:(s.fpts*100+(s.fpts_decimal||0))/100,off:0,idp:0,act:0,opt:0,apw:0,apl:0,a3w:0,a3l:0,l3w:0,l3l:0}});
+ const grp=pid=>{const p=P[pid];if(!p)return [];return [...new Set((p.fantasy_positions||[p.position]).map(x=>({DE:'DL',DT:'DL',NT:'DL',CB:'DB',S:'DB',SS:'DB',FS:'DB',OLB:'LB',ILB:'LB'}[x]||x)))]};
+ const SL=[['QB'],['RB'],['RB'],['WR'],['WR'],['TE'],['K'],['DL'],['DL'],['LB'],['LB'],['DB'],['DB'],['RB','WR','TE'],['RB','WR','TE'],['DL','LB','DB'],['DL','LB','DB']];
+ const optimal=pp=>{const c=Object.entries(pp).map(([id,pts])=>({id,pts:pts||0,g:grp(id)})).sort((a,b)=>b.pts-a.pts);const used=new Set();let tot=0;SL.forEach(el=>{const x=c.find(p=>!used.has(p.id)&&p.g.some(q=>el.includes(q)));if(x){used.add(x.id);tot+=x.pts}});return tot};
+ const PS={};
+ for(let w=1;w<=W;w++){const m=ms[w-1].filter(x=>T[x.roster_id]);const sc=m.map(x=>x.points);
+  m.forEach(x=>{const t=T[x.roster_id];(x.starters||[]).forEach((pid,i)=>{if(pid==='0')return;const pts=(x.starters_points||[])[i]||0;const gg=grp(pid);if(gg.includes('K'))return;if(gg.some(q=>['DL','LB','DB'].includes(q)))t.idp+=pts;else t.off+=pts;const e=PS[pid]=PS[pid]||{pts:0,st:0};e.pts+=pts;e.st++});
+   t.act+=x.points;t.opt+=Math.max(optimal(x.players_points||{}),x.points);const a=sc.filter(s=>s<x.points).length,b=sc.filter(s=>s>x.points).length;t.apw+=a;t.apl+=b;if(w>W-3){t.a3w+=a;t.a3l+=b;const op=m.find(y=>y.matchup_id===x.matchup_id&&y.roster_id!==x.roster_id);if(op){x.points>op.points?t.l3w++:t.l3l++}}})}
+ const TS=Object.values(T);TS.forEach(t=>{t.eff=100*t.act/t.opt;t.wp=100*t.w/Math.max(1,t.w+t.l);t.power=Math.round((0.5*100*t.apw/(t.apw+t.apl)+0.25*t.wp+0.25*100*t.a3w/Math.max(1,t.a3w+t.a3l))*10)/10;t.effR=Math.round(t.eff*100)/100});
+ const rank=k=>{const v=TS.map(t=>t[k]).sort((a,b)=>b-a);const m={};TS.forEach(t=>{const f=v.indexOf(t[k]),l=v.lastIndexOf(t[k]);m[t.rid]=(f+l)/2+1});return m};
+ const rPF=rank('pf'),rW=rank('w'),rE=rank('effR');TS.forEach(t=>t.mvm=Math.round(((32-rW[t.rid])+(32-rPF[t.rid])+(32-rE[t.rid]))/3/31*1000)/10);
+ const conf=c=>TS.filter(t=>t.conf===c).sort((a,b)=>b.power-a.power||b.pf-a.pf).map((t,i)=>({rk:i+1,n:t.n,u:t.u,rec:t.w+'-'+t.l,pf:f2(t.pf),ap:t.apw+'-'+t.apl,l3:t.l3w+'-'+t.l3l,pw:t.power.toFixed(1),pfrk:rPF[t.rid]}));
+ const top=(k,f)=>[...TS].sort((a,b)=>b[k]-a[k]).slice(0,5).map(f);
+ const own={};rosters.forEach(r=>(r.players||[]).forEach(p=>own[p]=r.roster_id));
+ const pls=Object.entries(PS).map(([id,e])=>({id,e,g:grp(id),p:P[id]||{}}));
+ const pl=f=>pls.filter(x=>f(x.g)).sort((a,b)=>b.e.pts-a.e.pts).slice(0,5).map(x=>{const t=T[own[x.id]]||{};return [x.p.full_name,x.p.position,x.p.team||'FA',f2(x.e.pts),x.e.st,t.n||'Free agent',t.u||'—']});
+ const u25m={};u25.forEach(u=>u25m[u.user_id]=u);
+ const imp=TS.map(t=>{const o=r25.find(x=>x.owner_id===t.uid);if(!o)return null;const s=o.settings,gp=s.wins+s.losses+(s.ties||0),wp25=100*(s.wins+0.5*(s.ties||0))/gp;return {n:t.n,u:t.u,r25:s.wins+'-'+s.losses+(s.ties?'-'+s.ties:''),r26:t.w+'-'+t.l,wp25:wp25.toFixed(1),wp26:t.wp.toFixed(1),dl:(t.wp-wp25).toFixed(1),ppg25:f2((s.fpts*100+(s.fpts_decimal||0))/100/gp),ppg26:f2(t.pf/W)}}).filter(Boolean);
+ return {week:W,afc:conf('AFC'),nfc:conf('NFC'),
+  off:top('off',t=>[t.n,t.u,f2(t.off),f2(t.off/W)]),def:top('idp',t=>[t.n,t.u,f2(t.idp),f2(t.idp/W)]),
+  eff:top('effR',t=>[t.n,t.u,f2(t.eff),f2(t.act),f2(t.opt),t.w+'-'+t.l]),
+  mvm:top('mvm',t=>[t.n,t.u,t.mvm.toFixed(1),t.w+'-'+t.l,f2(t.pf),f2(t.eff),rW[t.rid],rPF[t.rid],rE[t.rid]]),
+  opoy:pl(g=>g.some(q=>['QB','RB','WR','TE'].includes(q))),dpoy:pl(g=>g.some(q=>['DL','LB','DB'].includes(q))),
+  imp:imp.sort((a,b)=>b.dl-a.dl).slice(0,5),impN:imp.length,newMgrs:TS.filter(t=>!r25.find(x=>x.owner_id===t.uid)).map(t=>t.u)};
+}
+
+if(new URLSearchParams(location.search).has('build')){
+ $('hl').textContent='Building from Sleeper…';
+ build().then(D=>{render(D);const o=$('out');o.hidden=false;o.textContent=JSON.stringify(D)}).catch(e=>{$('hl').textContent='Build failed: '+e.message});
+}else{
+ fetch('data/power.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{$('hl').textContent='Power rankings not available yet'});
+}
+}
+</script>
+</body>
+</html>

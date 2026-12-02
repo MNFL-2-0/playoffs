@@ -142,7 +142,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const TK={"Detriot Lions":"Lions","Da Bears":"Bears","Arizona Cardinals":"Cardinals","Commanders":"Commanders","Tennessee Titans":"Titans","Jaguars":"Jaguars","Team TagMeIfNeeded":"TagMe","Philadephia Eagles":"Eagles","Fins up":"Fins up","NY Jets":"Jets","Patriots":"Patriots","SAN DIEGO Chargers":"Chargers","Kansas City Chiefs":"Chiefs","Buffalo Bills":"Bills","The Cryptic Houston Texan":"Texan","Baltimore Ravens":"Ravens","Cincinatti Bengals":"Bengals","New Orleans Saints!":"Saints","San Francisco 49ers":"49ers","Seattle Seahawks":"Seahawks","Pittsburgh Steelers":"Steelers","Denver Broncos":"Broncos","Tampa Bay Buccaneers":"Buccaneers","Carolina Panthers":"Panthers","Packers":"Packers","Rams":"Rams","New York Giants":"Giants","The Meatcutter":"Meatcutter","browns":"browns","Las Vegas Raiders":"Raiders","MINNESOTA VIKINGS":"Vikings","Atlanta Falcons":"Falcons"};
 const sh=n=>TK[n]||n;
 document.title=`MNFL 2.0 Week ${D.week} Recap`;
-$('nav').innerHTML=`<a href="#lead">Week ${esc(D.week)}</a>${D.preview?'<a href="#preview">Next week</a>':''}<a href="./">Bracket</a>`;
+$('nav').innerHTML=`<a href="#lead">Week ${esc(D.week)}</a>${D.preview?'<a href="#preview">Next week</a>':''}<a href="power.html">Power</a><a href="./">Bracket</a>`;
 $('sb').innerHTML=D.finals.map(([a,as,b,bs])=>`<div class="g"><div class="f">FINAL</div><div class="r w"><span>${esc(sh(a))}</span><span class="n">${esc(as)}</span></div><div class="r l"><span>${esc(sh(b))}</span><span class="n">${esc(bs)}</span></div></div>`).join('');
 $('kick').textContent=D.kicker;$('hl').textContent=D.headline;$('dek').textContent=D.dek;
 $('bodytext').innerHTML=D.body.map(p=>`<p>${esc(p)}</p>`).join('');
