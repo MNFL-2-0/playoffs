@@ -1,0 +1,347 @@
+{
+ "week": 13,
+ "kicker": "Week 13 · Wild Card round",
+ "headline": "Patriots, TagMeIfNeeded and Packers win Wild Card openers",
+ "dek": "Patriots (@n284) beat Team 16 185.78–142.50, Team TagMeIfNeeded (@TagMeIfNeeded) beat Rams 202.86–170.94, and Packers (@Blad3runn3r10) beat Arizona Cardinals 194.76–130.40 to reach the Divisional round.",
+ "body": [
+  "The #6 Packers set a perfect lineup, per Sleeper, and their 194.76 beat a 127.78 projection by 52%, knocking out the #3 Cardinals by 64.36. The #5 Patriots ended Team 16's season by 43.28, and #2 Team TagMeIfNeeded's 202.86 was the 4th-best score of the week, 31.92 clear of the #7 Rams.",
+  "Buffalo Bills had the week's top score, 224.74, heading into their Week 14 Wild Card game against Denver Broncos. In a game that doesn't count for the bracket, Commanders handed Detriot Lions their first loss, 199.80–193.46; the Lions keep the NFC #1 seed and their bye."
+ ],
+ "finals": [
+  [
+   "Buffalo Bills",
+   "224.74",
+   "New York Giants",
+   "120.80"
+  ],
+  [
+   "Tennessee Titans",
+   "209.56",
+   "SAN DIEGO Chargers",
+   "126.90"
+  ],
+  [
+   "Baltimore Ravens",
+   "206.84",
+   "San Francisco 49ers",
+   "136.80"
+  ],
+  [
+   "Team TagMeIfNeeded",
+   "202.86",
+   "Rams",
+   "170.94"
+  ],
+  [
+   "Commanders",
+   "199.80",
+   "Detriot Lions",
+   "193.46"
+  ],
+  [
+   "Packers",
+   "194.76",
+   "Arizona Cardinals",
+   "130.40"
+  ],
+  [
+   "Patriots",
+   "185.78",
+   "Team 16",
+   "142.50"
+  ],
+  [
+   "Fins up",
+   "166.00",
+   "Atlanta Falcons",
+   "64.72"
+  ],
+  [
+   "Tampa Bay Buccaneers",
+   "161.78",
+   "Cincinatti Bengals",
+   "113.98"
+  ],
+  [
+   "Da Bears",
+   "157.50",
+   "Denver Broncos",
+   "147.02"
+  ],
+  [
+   "Kansas City Chiefs",
+   "139.18",
+   "NY Jets",
+   "21.60"
+  ],
+  [
+   "Seattle Seahawks",
+   "132.78",
+   "The Meatcutter",
+   "78.04"
+  ],
+  [
+   "Philadephia Eagles",
+   "130.10",
+   "New Orleans Saints!",
+   "128.22"
+  ],
+  [
+   "Pittsburgh Steelers",
+   "126.70",
+   "Jaguars",
+   "72.80"
+  ],
+  [
+   "browns",
+   "110.80",
+   "MINNESOTA VIKINGS",
+   "40.86"
+  ],
+  [
+   "Carolina Panthers",
+   "79.46",
+   "Las Vegas Raiders",
+   "66.06"
+  ]
+ ],
+ "gotw": {
+  "label": "GAME OF THE WEEK",
+  "w": {
+   "n": "Commanders",
+   "u": "@TerroristOC",
+   "rec": "7-6",
+   "s": "199.80"
+  },
+  "l": {
+   "n": "Detriot Lions",
+   "u": "@Winch98",
+   "rec": "NFC #1 · 12-0",
+   "s": "193.46"
+  },
+  "foot": "Margin 6.34 · 393.26 combined, the most of any game · not a playoff game (Lions on bye)"
+ },
+ "playoffs": {
+  "title": "Playoff results",
+  "games": [
+   {
+    "k": "afc",
+    "cap": "AFC · #4 vs #5 · FINAL",
+    "w": {
+     "seed": 5,
+     "n": "Patriots",
+     "u": "@n284",
+     "s": "185.78"
+    },
+    "l": {
+     "seed": 4,
+     "n": "Team 16",
+     "u": "",
+     "s": "142.50"
+    },
+    "res": "Patriots win by 43.28 and advance to the Divisional round; Team 16 is eliminated"
+   },
+   {
+    "k": "nfc",
+    "cap": "NFC · #2 vs #7 · FINAL",
+    "w": {
+     "seed": 2,
+     "n": "Team TagMeIfNeeded",
+     "u": "@TagMeIfNeeded",
+     "s": "202.86"
+    },
+    "l": {
+     "seed": 7,
+     "n": "Rams",
+     "u": "@KevinGreenSt",
+     "s": "170.94"
+    },
+    "res": "Team TagMeIfNeeded win by 31.92 and advance to the Divisional round; Rams are eliminated"
+   },
+   {
+    "k": "nfc",
+    "cap": "NFC · #3 vs #6 · FINAL",
+    "w": {
+     "seed": 6,
+     "n": "Packers",
+     "u": "@Blad3runn3r10",
+     "s": "194.76"
+    },
+    "l": {
+     "seed": 3,
+     "n": "Arizona Cardinals",
+     "u": "@Emilauskas10",
+     "s": "130.40"
+    },
+    "res": "Packers win by 64.36 and advance to the Divisional round; Arizona Cardinals are eliminated"
+   }
+  ],
+  "note": "The Patriots, Team TagMeIfNeeded and Packers rest in Week 14 while the other three Wild Card games are played."
+ },
+ "performers": [
+  {
+   "rk": "Player of the Week",
+   "n": "Justin Jefferson",
+   "pos": "WR · MIN",
+   "m": "@cameronmarco052 · Buffalo Bills",
+   "p": "42.9",
+   "st": "13/19 REC, 219 YD, 1 TD"
+  },
+  {
+   "rk": "Runner-up",
+   "n": "Quincy Williams",
+   "pos": "LB · CLE",
+   "m": "@TerroristOC · Commanders",
+   "p": "41",
+   "st": "1 SACK, 1 FF, 13 TKL, 3 QB HIT, 1 PD"
+  },
+  {
+   "rk": "Runner-up",
+   "n": "Nolan Smith Jr.",
+   "pos": "LB · PHI",
+   "m": "@Blad3runn3r10 · Packers",
+   "p": "39",
+   "st": "2 SACK, 1 FF, 1 FUM REC, 7 TKL, 3 QB HIT"
+  }
+ ],
+ "thrillers": {
+  "title": "Thrillers",
+  "games": [
+   {
+    "cap": "FINAL · margin 1.88",
+    "w": {
+     "n": "Philadephia Eagles",
+     "sub": "@inittowinit19 · 6-7",
+     "s": "130.10"
+    },
+    "l": {
+     "n": "New Orleans Saints!",
+     "sub": "@fivewayrack · NFC #4 · 6-6",
+     "s": "128.22"
+    }
+   },
+   {
+    "cap": "FINAL · margin 6.34",
+    "w": {
+     "n": "Commanders",
+     "sub": "@TerroristOC · 7-6",
+     "s": "199.80"
+    },
+    "l": {
+     "n": "Detriot Lions",
+     "sub": "@Winch98 · NFC #1 · 12-0",
+     "s": "193.46"
+    }
+   }
+  ],
+  "note": "Every game decided by under 10 points; neither was a playoff game. Next closest: Da Bears 157.50 def. Denver Broncos 147.02 (10.48)."
+ },
+ "spotlight": {
+  "title": "Upset: #6 over #3",
+  "game": {
+   "cap": "NFC WILD CARD · #3 vs #6 · margin 64.36",
+   "w": {
+    "n": "Packers",
+    "sub": "@Blad3runn3r10 · #6 · 8-4",
+    "s": "194.76"
+   },
+   "l": {
+    "n": "Arizona Cardinals",
+    "sub": "@Emilauskas10 · #3 · 8-4",
+    "s": "130.40"
+   }
+  },
+  "text": "Sleeper says the Packers set the perfect lineup (194.76), 52% over their 127.78 projection, led by Nolan Smith Jr.'s 39 points. The Cardinals missed their 175.9 projection by 26%. The Packers next visit the #1 Detriot Lions in the Divisional round."
+ },
+ "around": [
+  [
+   "Biggest blowout",
+   "Kansas City Chiefs (@ABlackettt) 139.18 def. NY Jets (@BRAZO2FA) 21.60, a 117.58-point margin. The Jets' 21.60 was the week's lowest score."
+  ],
+  [
+   "Best manager",
+   "@Blad3runn3r10. Sleeper says the Packers set the perfect lineup (194.76) in their 194.76–130.40 Wild Card win."
+  ],
+  [
+   "Lucky win",
+   "Carolina Panthers (@KyberNFOS) won with 79.46, the lowest winning score of the week (26th of 32), over Las Vegas Raiders (@TBSD) 66.06."
+  ],
+  [
+   "Tough luck",
+   "Detriot Lions (@Winch98) scored 193.46, the 7th-best score of the week and the highest in a loss."
+  ],
+  [
+   "Below expectation",
+   "Arizona Cardinals (@Emilauskas10) missed their 175.9 projection by 26% and were eliminated, 194.76–130.40."
+  ],
+  [
+   "Bench pain",
+   "@kingsi left Devin White (LB - DET, 30.9 pts: 1 SACK, 1 INT, 7 TKL, 1 QB HIT, 1 PD) on the bench; Tampa Bay Buccaneers still won 161.78–113.98."
+  ]
+ ],
+ "preview": {
+  "title": "Wild Card · Week 14",
+  "games": [
+   {
+    "k": "afc",
+    "cap": "AFC · #2 vs #7",
+    "a": {
+     "seed": 2,
+     "n": "Baltimore Ravens",
+     "u": "@donovini",
+     "rec": "10-2",
+     "proj": "168.46"
+    },
+    "b": {
+     "seed": 7,
+     "n": "Pittsburgh Steelers",
+     "u": "@NotSoLilRicky",
+     "rec": "8-4",
+     "proj": "147.16"
+    }
+   },
+   {
+    "k": "afc",
+    "cap": "AFC · #3 vs #6",
+    "a": {
+     "seed": 3,
+     "n": "Denver Broncos",
+     "u": "@OrderlyEric",
+     "rec": "9-3",
+     "proj": "176.64"
+    },
+    "b": {
+     "seed": 6,
+     "n": "Buffalo Bills",
+     "u": "@cameronmarco052",
+     "rec": "9-3",
+     "proj": "185.70"
+    }
+   },
+   {
+    "k": "nfc",
+    "cap": "NFC · #4 vs #5",
+    "a": {
+     "seed": 4,
+     "n": "New Orleans Saints!",
+     "u": "@fivewayrack",
+     "rec": "6-6",
+     "proj": "127.06"
+    },
+    "b": {
+     "seed": 5,
+     "n": "Da Bears",
+     "u": "@imurfather",
+     "rec": "9-3",
+     "proj": "187.36"
+    }
+   }
+  ],
+  "notes": [
+   "Resting after Wild Card wins: AFC #5 Patriots, NFC #2 Team TagMeIfNeeded and NFC #6 Packers. The #1 seeds, Fins up and Detriot Lions, are still on bye.",
+   "NFC Divisional (Week 15): #1 Detriot Lions vs #6 Packers; #2 Team TagMeIfNeeded vs the Saints–Bears winner.",
+   "AFC Divisional (Week 15): #1 Fins up host the Steelers if Pittsburgh wins; otherwise the Bills if Buffalo wins; otherwise the #5 Patriots. The other two remaining teams play each other."
+  ]
+ },
+ "footer": "Scores and records from Sleeper, final through Week 13. Seeds and the playoff schedule follow the MNFL 2.0 playoff bracket."
+}
