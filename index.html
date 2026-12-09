@@ -99,6 +99,21 @@ h2{font-size:30px;margin-bottom:10px}
 @media(max-width:980px){.bracket{grid-template-columns:minmax(0,1fr)}.desk{display:none}.mob{display:block}.mob .rnd{margin-bottom:14px}.mob .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}.sb{padding:18px;border:1px solid var(--line);border-radius:10px}}
 @media(max-width:760px){.tables{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+.t.win .nm,.bt.win span{font-weight:800}
+.t.lose,.bt.lose{opacity:.5}
+.scr{font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink)}
+.adv{font-size:12px;font-weight:600;padding:4px 10px 7px 42px;color:var(--mute)}
+.tbdn{font-weight:400;font-style:italic;color:var(--mute)}
+.bt i{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px;font-weight:600}
+.bt.tb span{font-weight:400;font-style:italic;color:var(--mute)}
+.upd{font-size:14px;color:var(--mute);margin:14px 0 0}
+.sbr{margin:0;font-size:14px}
+.cc .t{grid-template-columns:18px minmax(0,1fr);gap:4px;padding:6px 6px}
+.cc .rec{grid-column:2}
+.cc .us{display:none}
+.cc .sd{font-size:16px}
+.cc .adv{padding:4px 6px 6px}
+.cc .wk{padding:4px 6px}
 </style>
 </head>
 <body>
@@ -114,6 +129,7 @@ h2{font-size:30px;margin-bottom:10px}
   </div>
   <a class="rcl" href="https://mnfl-2-0.github.io/playoffs/recap.html">Read the latest weekly recap →</a>
   <a class="rcl rcl2" href="https://mnfl-2-0.github.io/playoffs/power.html">Power rankings &amp; award races →</a>
+  <p class="upd" id="upd"></p>
   <div class="bracket" id="bracket"></div>
 </div></section>
 
@@ -157,12 +173,69 @@ const NFC=[
  {s:7,n:"Rams",u:"KevinGreenSt",r:"7-5",pf:"2,006.00",how:"Wild card"}];
 const OUT={afc:"First out: Tennessee Titans (@LakFC88) 7-5 and Kansas City Chiefs (@ABlackettt) 7-5.",nfc:"First out: Commanders (@TerroristOC) 6-6 and Seattle Seahawks (@kyleturf) 6-6."};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const row=t=>`<div class="t"><span class="sd">${t.s}</span><span class="nm">${esc(t.n)}<span class="us">@${esc(t.u)}</span></span><span class="rec">${t.r}</span></div>`;
 const WK={afc:{1:14,2:14,3:13},nfc:{1:13,2:13,3:14}};
-const game=(a,b,w)=>`<div class="m">${w?`<span class="wk">Week ${w}</span>`:''}${row(a)}${row(b)}</div>`;
-const bye=t=>`<div class="m bye">${row(t)}<div class="tag">Bye to the Divisional round</div></div>`;
-const tbd=x=>`<div class="m"><div class="tbd">${x}</div></div>`;
-const wc=c=>{const w=WK[c===AFC?'afc':'nfc'];return [game(c[1],c[6],w[1]),game(c[2],c[5],w[2]),game(c[3],c[4],w[3])].join('')};
+const SH={"Fins up":"Fins up","Baltimore Ravens":"Ravens","Denver Broncos":"Broncos","The Cryptic Houston Texan":"Texan","Patriots":"Patriots","Buffalo Bills":"Bills","Pittsburgh Steelers":"Steelers","Detriot Lions":"Lions","Team TagMeIfNeeded":"TagMe","Arizona Cardinals":"Cardinals","New Orleans Saints!":"Saints","Da Bears":"Bears","Packers":"Packers","Rams":"Rams","Team 16":"Team 16"};
+const sh=t=>SH[t.n]||t.n;
+const at=u=>u?'@'+esc(u):'no manager';
+const render=D=>{
+ D=D||{};const RS=D.results||[];
+ // Sleeper name changes (e.g. a roster that lost its manager)
+ const NM=D.names||{};for(const [k,c] of [['afc',AFC],['nfc',NFC]]){const o=NM[k]||{};for(const s in o){Object.assign(c[s-1],o[s])}}
+ const C={afc:AFC,nfc:NFC};
+ const res=(k,r,x,y)=>RS.find(g=>g.k===k&&g.r===r&&((g.a===x&&g.b===y)||(g.a===y&&g.b===x)));
+ const sc=(g,s)=>g?(g.a===s?g.sa:g.sb):null;
+ const win=g=>g?(parseFloat(g.sa)>parseFloat(g.sb)?g.a:g.b):null;
+ // slots: {s:seed} or {txt:"..."}
+ const row=(c,sl,g,big)=>{if(!sl.s)return `<div class="t"><span class="sd"></span><span class="nm tbdn">${esc(sl.txt)}</span><span class="rec"></span></div>`;const t=c[sl.s-1];const w=win(g);const st=g?(w===sl.s?' win':' lose'):'';return `<div class="t${st}"><span class="sd">${t.s}</span><span class="nm">${esc(t.n)}<span class="us">${at(t.u)} · ${t.r}</span></span><span class="rec">${g?`<b class="scr">${sc(g,t.s)}</b>`:''}</span></div>`};
+ const box=(c,a,b,w,g)=>`<div class="m">${w?`<span class="wk">Week ${w}${g?' · Final':''}</span>`:''}${row(c,a,g)}${row(c,b,g)}${g?`<div class="adv">${esc(c[win(g)-1].n)} advance</div>`:''}</div>`;
+ const bye=t=>`<div class="m bye"><div class="t"><span class="sd">${t.s}</span><span class="nm">${esc(t.n)}<span class="us">${at(t.u)} · ${t.r}</span></span><span class="rec"></span></div><div class="tag">Bye to the Divisional round</div></div>`;
+ const tbd=x=>`<div class="m"><div class="tbd">${x}</div></div>`;
+ const WCP=[[2,7],[3,6],[4,5]];
+ const wcGames=k=>{const w=WK[k];return WCP.map(([a,b],i)=>({a,b,w:w[i+1],g:res(k,'wc',a,b)}))};
+ // Divisional pairing: #1 plays the lowest seed left; the other two play each other
+ const divPairs=k=>{const gs=wcGames(k);const dec=gs.filter(x=>x.g).map(x=>win(x.g));const und=gs.filter(x=>!x.g);
+  const ph=x=>({txt:`${sh(C[k][x.a-1])}–${sh(C[k][x.b-1])} winner`});
+  if(!und.length){const s=[...dec].sort((p,q)=>p-q);return [[{s:1},{s:s[2]}],[{s:s[0]},{s:s[1]}]]}
+  const mx=dec.length?Math.max(...dec):0;
+  if(mx&&und.every(x=>x.b<mx)){const rest=dec.filter(s=>s!==mx).map(s=>({s}));const slots=rest.concat(und.map(ph));return [[{s:1},{s:mx}],[slots[0],slots[1]]]}
+  return [[{s:1},{txt:'Lowest seed left'}],[{txt:'Other two winners'},{txt:''}]]};
+ const divGames=k=>divPairs(k).map(([a,b])=>({a,b,g:(a.s&&b.s)?res(k,'div',a.s,b.s):null}));
+ const confPair=k=>{const d=divGames(k);if(d.every(x=>x.g))return [{s:win(d[0].g)},{s:win(d[1].g)}];return null};
+ const confG=k=>{const p=confPair(k);return p?{a:p[0],b:p[1],g:res(k,'conf',p[0].s,p[1].s)}:null};
+ const champ=k=>{const c=confG(k);return c&&c.g?C[k][win(c.g)-1]:null};
+ const wcHtml=k=>wcGames(k).map(x=>box(C[k],{s:x.a},{s:x.b},x.w,x.g)).join('');
+ const divHtml=k=>{const d=divGames(k);const one=(x)=>(x.a.s||x.b.s)?box(C[k],x.a,x.b,15,x.g):tbd(x.a.txt||'TBD');return bye(C[k][0])+d.map(one).join('')};
+ const confHtml=k=>{const c=confG(k);return c?box(C[k],c.a,c.b,16,c.g):tbd((k==='afc'?'AFC':'NFC')+' Championship')};
+ const trophy=`<svg class="trophy" viewBox="0 0 64 90" aria-hidden="true"><path d="M30 6 Q40 4 42 18 L40 52 Q38 60 34 62 L34 72 L30 72 L30 62 Q26 60 24 52 L22 18 Q24 4 30 6Z" fill="var(--gold)"/><path d="M33 6 Q40 6 42 18 L40 52 Q38 60 34 62 L34 72 L32 72Z" fill="color-mix(in srgb,var(--gold) 70%,#fff)"/><ellipse cx="38" cy="14" rx="10" ry="6" transform="rotate(-35 38 14)" fill="var(--ink)" opacity=".9"/><rect x="20" y="72" width="24" height="7" rx="1" fill="var(--ink)"/><rect x="16" y="79" width="32" height="9" rx="1.5" fill="var(--ink)"/></svg>`;
+ const ac=champ('afc'),nc=champ('nfc');const sbg=RS.find(g=>g.r==='sb');
+ const sbLine=(ac||nc)?`${ac?esc(ac.n):'AFC champion'} vs ${nc?esc(nc.n):'NFC champion'}`:'AFC champion vs NFC champion';
+ const sbRes=(sbg&&ac&&nc)?(()=>{const aw=parseFloat(sbg.afc)>parseFloat(sbg.nfc);return `<p class="sbr"><b>${esc((aw?ac:nc).n)}</b> win ${esc(aw?sbg.afc:sbg.nfc)}–${esc(aw?sbg.nfc:sbg.afc)}</p>`})():'';
+ const sb=`<div class="sb">${trophy}<div class="disp">Super Bowl</div><p>Week 17<br>${sbLine}</p>${sbRes}</div>`;
+ const col=(h,body,cls)=>`<div class="${cls}"><div class="colhead">${h}</div><div class="col" style="height:calc(100% - 24px)">${body}</div></div>`;
+ const desk=[
+  col('Wild Card · Wk 13–14',`<div class="conf">AFC</div>`+wcHtml('afc'),'afc desk'),
+  col('Divisional · Wk 15',divHtml('afc'),'afc desk'),
+  col('AFC Championship · Wk 16',confHtml('afc'),'afc desk cc'),
+  `<div class="desk sbd">${sb}</div>`,
+  col('NFC Championship · Wk 16',confHtml('nfc'),'nfc desk cc'),
+  col('Divisional · Wk 15',divHtml('nfc'),'nfc desk'),
+  col('Wild Card · Wk 13–14',`<div class="conf" style="text-align:right">NFC</div>`+wcHtml('nfc'),'nfc desk')].join('');
+ // phone layout
+ const bt=(k,sl,g)=>{if(!sl.s)return `<div class="bt tb"><b></b><span>${esc(sl.txt)}</span></div>`;const t=C[k][sl.s-1];const st=g?(win(g)===sl.s?' win':' lose'):'';return `<div class="bt${st}"><b>${t.s}</b><span>${esc(sh(t))}</span>${g?`<i>${sc(g,t.s)}</i>`:''}</div>`};
+ const bg=(k,a,b,h,g)=>`<div class="bx"><span class="bw">${h}${g?' · Final':''}</span>${bt(k,a,g)}${bt(k,b,g)}</div>`;
+ const bb=t=>`<div class="bx by"><span class="bw">Bye</span><div class="bt"><b>${t.s}</b><span>${esc(sh(t))}</span></div></div>`;
+ const bq=(h,x)=>`<div class="bx"><span class="bw">${h}</span><div class="bq">${x}</div></div>`;
+ const ms=x=>`<div class="ms">${x}</div>`;
+ const mini=(k,L)=>{const g=wcGames(k);const d=divGames(k);const cf=confG(k);const dv=x=>(x.a.s||x.b.s)?bg(k,x.a,x.b,'Wk 15',x.g):bq('Wk 15',x.a.txt);
+  return `<div class="mh"><span>Wild Card</span><span>Divisional</span><span>${L} title</span></div><div class="mb"><div class="mc"><div class="mg">${ms(bb(C[k][0]))}${ms(bg(k,{s:4},{s:5},'Wk '+g[2].w,g[2].g))}</div><div class="mg">${ms(bg(k,{s:2},{s:7},'Wk '+g[0].w,g[0].g))}${ms(bg(k,{s:3},{s:6},'Wk '+g[1].w,g[1].g))}</div></div><div class="mc"><div class="mg">${ms(dv(d[0]))}${ms(dv(d[1]))}</div></div><div class="mc"><div class="mg">${ms(cf?bg(k,cf.a,cf.b,'Wk 16',cf.g):bq('Wk 16','Winner to the Super Bowl'))}</div></div></div>`};
+ const mob=(k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div>${mini(k,L)}<p class="rs">Re-seeded after the Wild Card round: the #1 seed always plays the lowest seed left.</p><div class="rnd"><div class="colhead" style="text-align:left">Wild Card games</div><div class="grid">${wcGames(k).sort((x,y)=>x.w-y.w).map(x=>box(C[k],{s:x.a},{s:x.b},x.w,x.g)).join('')}</div></div></div>`;
+ document.getElementById('bracket').innerHTML=desk+mob('afc','AFC')+mob('nfc','NFC')+`<div class="mob">${sb}</div>`;
+ document.getElementById('upd').textContent=D.through?`Results final through Week ${D.through}, from Sleeper. Winners in bold; eliminated teams are faded.`:'';
+ const sg=g=>`<div class="sg ${g.k}"><div class="c">${g.c}</div><div class="h">${esc(g.h)}</div><ul>${g.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="alt">${esc(g.alt)}</div></div>`;
+ document.getElementById('wks').innerHTML=[13,14].map(w=>`<div class="wkcol"><h3>Week ${w}</h3>${SG.filter(g=>g.w===w).map(sg).join('')}</div>`).join('');
+ const table=(c,k,L)=>`<div class="${k}"><h2>${L} seeds</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Points for</th></tr></thead><tbody>${c.map(t=>`<tr><td class="s">${t.s}</td><td><b>${esc(t.n)}</b> <span class="how">${at(t.u)}</span><br><span class="how">${esc(t.how)}</span></td><td class="n">${t.r}</td><td class="n">${t.pf}</td></tr>`).join('')}</tbody></table></div><p class="out">${esc(OUT[k])}</p></div>`;
+ document.getElementById('tables').innerHTML=table(AFC,'afc','AFC')+table(NFC,'nfc','NFC');
+};
 const SG=[
  {w:13,k:'afc',c:'AFC #4 vs #5',h:'The Cryptic Houston Texan (@CantCatchACase) vs Patriots (@n284)',out:['Texan: Riley Patterson (K-BAL) 6.1, Nnamdi Madubuike (DT-BAL) 6.9, Cam Bynum (DB-IND) 7.5','Patriots: none'],alt:'Week 14 would cost the Patriots Mack Wilson Sr. (LB-ARI) 12.8. Week 13 costs 7.8 more in total, but it was the cheapest third game to move, and a kicker is the easiest spot to fill.'},
  {w:13,k:'nfc',c:'NFC #2 vs #7',h:'Team TagMeIfNeeded (@TagMeIfNeeded) vs Rams (@KevinGreenSt)',out:['TagMeIfNeeded: Dane Belton (DB-NYJ) 13.8','Rams: Dareke Young (WR-LV) 1.7, Nick Westbrook-Ikhine (WR-IND) 0.0'],alt:'Week 14 would cost 22.8: Budda Baker (DB-ARI) 15.2 and Josh Sweat (DE-ARI) 7.6.'},
@@ -170,33 +243,7 @@ const SG=[
  {w:14,k:'afc',c:'AFC #2 vs #7',h:'Baltimore Ravens (@donovini) vs Pittsburgh Steelers (@NotSoLilRicky)',out:['Ravens: none','Steelers: Hunter Luepke (FB-DAL) 1.2'],alt:'Week 13 would cost 55.7, the most of any game: five starters from BAL and LV.'},
  {w:14,k:'afc',c:'AFC #3 vs #6',h:'Denver Broncos (@OrderlyEric) vs Buffalo Bills (@cameronmarco052)',out:['Broncos: none','Bills: Denzel Burke (CB-ARI) 9.1'],alt:'Week 13 would cost 30.3: Ashton Jeanty (RB-LV), Rashod Bateman (WR-BAL) and Laiatu Latu (DL-IND).'},
  {w:14,k:'nfc',c:'NFC #4 vs #5',h:'New Orleans Saints! (@fivewayrack) vs Da Bears (@imurfather)',out:['Saints: none','Bears: none'],alt:'Week 13 would cost 21.1: Isaiah Williams (WR-NYJ) and Demario Davis (LB-NYJ).'}];
-const sg=g=>`<div class="sg ${g.k}"><div class="c">${g.c}</div><div class="h">${esc(g.h)}</div><ul>${g.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="alt">${esc(g.alt)}</div></div>`;
-document.getElementById('wks').innerHTML=[13,14].map(w=>`<div class="wkcol"><h3>Week ${w}</h3>${SG.filter(g=>g.w===w).map(sg).join('')}</div>`).join('');
-const div=c=>bye(c[0])+tbd('#1 vs lowest remaining seed')+tbd('Other two winners');
-const conf=label=>tbd(label+' Championship');
-const trophy=`<svg class="trophy" viewBox="0 0 64 90" aria-hidden="true"><path d="M30 6 Q40 4 42 18 L40 52 Q38 60 34 62 L34 72 L30 72 L30 62 Q26 60 24 52 L22 18 Q24 4 30 6Z" fill="var(--gold)"/><path d="M33 6 Q40 6 42 18 L40 52 Q38 60 34 62 L34 72 L32 72Z" fill="color-mix(in srgb,var(--gold) 70%,#fff)"/><ellipse cx="38" cy="14" rx="10" ry="6" transform="rotate(-35 38 14)" fill="var(--ink)" opacity=".9"/><rect x="20" y="72" width="24" height="7" rx="1" fill="var(--ink)"/><rect x="16" y="79" width="32" height="9" rx="1.5" fill="var(--ink)"/></svg>`;
-const sb=`<div class="sb">${trophy}<div class="disp">Super Bowl</div><p>Week 17<br>AFC champion vs NFC champion</p></div>`;
-const col=(h,body,cls)=>`<div class="${cls}"><div class="colhead">${h}</div><div class="col" style="height:calc(100% - 24px)">${body}</div></div>`;
-const desk=[
- col('Wild Card · Wk 13–14',`<div class="conf">AFC</div>`+wc(AFC),'afc desk'),
- col('Divisional · Wk 15',div(AFC),'afc desk'),
- col('AFC Championship · Wk 16',conf('AFC'),'afc desk'),
- `<div class="desk sbd">${sb}</div>`,
- col('NFC Championship · Wk 16',conf('NFC'),'nfc desk'),
- col('Divisional · Wk 15',div(NFC),'nfc desk'),
- col('Wild Card · Wk 13–14',`<div class="conf" style="text-align:right">NFC</div>`+wc(NFC),'nfc desk')].join('');
-const wcByWeek=c=>{const w=WK[c===AFC?'afc':'nfc'];return [[1,6],[2,5],[3,4]].map(([a,b],i)=>({w:w[i+1],h:game(c[a],c[b],w[i+1])})).sort((x,y)=>x.w-y.w).map(x=>x.h).join('')};
-const SH={"Fins up":"Fins up","Baltimore Ravens":"Ravens","Denver Broncos":"Broncos","The Cryptic Houston Texan":"Texan","Patriots":"Patriots","Buffalo Bills":"Bills","Pittsburgh Steelers":"Steelers","Detriot Lions":"Lions","Team TagMeIfNeeded":"TagMe","Arizona Cardinals":"Cardinals","New Orleans Saints!":"Saints","Da Bears":"Bears","Packers":"Packers","Rams":"Rams"};
-const bt=t=>`<div class="bt"><b>${t.s}</b><span>${esc(SH[t.n]||t.n)}</span></div>`;
-const bg=(a,b,w)=>`<div class="bx"><span class="bw">Wk ${w}</span>${bt(a)}${bt(b)}</div>`;
-const bb=t=>`<div class="bx by"><span class="bw">Bye</span>${bt(t)}</div>`;
-const bq=(h,x)=>`<div class="bx"><span class="bw">${h}</span><div class="bq">${x}</div></div>`;
-const ms=x=>`<div class="ms">${x}</div>`;
-const mini=(c,k,L)=>{const w=WK[k];return `<div class="mh"><span>Wild Card</span><span>Divisional</span><span>${L} title</span></div><div class="mb"><div class="mc"><div class="mg">${ms(bb(c[0]))}${ms(bg(c[3],c[4],w[3]))}</div><div class="mg">${ms(bg(c[1],c[6],w[1]))}${ms(bg(c[2],c[5],w[2]))}</div></div><div class="mc"><div class="mg">${ms(bq('Wk 15','#1 vs lowest seed left'))}${ms(bq('Wk 15','Other two winners'))}</div></div><div class="mc"><div class="mg">${ms(bq('Wk 16','Winner to the Super Bowl'))}</div></div></div>`};
-const mob=(c,k,L)=>`<div class="mob ${k}"><div class="conf">${L}</div>${mini(c,k,L)}<p class="rs">Re-seeded after the Wild Card round: the #1 seed always plays the lowest seed left.</p><div class="rnd"><div class="colhead" style="text-align:left">Wild Card games</div><div class="grid">${wcByWeek(c)}</div></div></div>`;
-document.getElementById('bracket').innerHTML=desk+mob(AFC,'afc','AFC')+mob(NFC,'nfc','NFC')+`<div class="mob">${sb}</div>`;
-const table=(c,k,L)=>`<div class="${k}"><h2>${L} seeds</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Points for</th></tr></thead><tbody>${c.map(t=>`<tr><td class="s">${t.s}</td><td><b>${esc(t.n)}</b> <span class="how">@${esc(t.u)}</span><br><span class="how">${esc(t.how)}</span></td><td class="n">${t.r}</td><td class="n">${t.pf}</td></tr>`).join('')}</tbody></table></div><p class="out">${esc(OUT[k])}</p></div>`;
-document.getElementById('tables').innerHTML=table(AFC,'afc','AFC')+table(NFC,'nfc','NFC');
+fetch('data/bracket.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(render);
 }
 </script>
 </body>
