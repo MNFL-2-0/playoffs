@@ -1,0 +1,246 @@
+{
+  "week": 15,
+  "kicker": "Week 15 · Divisional round",
+  "headline": "Patriots stun Fins up; Broncos edge Ravens by 1.44",
+  "dek": "Patriots (@n284), Denver Broncos (@OrderlyEric), Detriot Lions (@Winch98) and Da Bears (@imurfather) won their Divisional games to reach the Conference Championships.",
+  "body": [
+    "Two AFC games came down to the wire. The #5 Patriots knocked out the #1 seed Fins up 175.34–172.30, a 3.04-point margin, and the #3 Denver Broncos beat the #2 Baltimore Ravens 164.28–162.84, by just 1.44.",
+    "In the NFC, the #1 Detriot Lions came off their bye to beat the #6 Packers 224.24–147.20, by 77.04, and the #5 Da Bears put up 243.16, the highest score of the four playoff games, to eliminate the #2 Team TagMeIfNeeded by 42.12. Week 16 brings #3 Denver Broncos vs #5 Patriots in the AFC and #1 Detriot Lions vs #5 Da Bears in the NFC."
+  ],
+  "finals": [
+    [
+      "Da Bears",
+      "243.16",
+      "Team TagMeIfNeeded",
+      "201.04"
+    ],
+    [
+      "Detriot Lions",
+      "224.24",
+      "Packers",
+      "147.20"
+    ],
+    [
+      "Patriots",
+      "175.34",
+      "Fins up",
+      "172.30"
+    ],
+    [
+      "Denver Broncos",
+      "164.28",
+      "Baltimore Ravens",
+      "162.84"
+    ]
+  ],
+  "gotw": {
+    "label": "GAME OF THE WEEK",
+    "w": {
+      "n": "Da Bears",
+      "u": "@imurfather",
+      "rec": "NFC #5 · 9-3",
+      "s": "243.16"
+    },
+    "l": {
+      "n": "Team TagMeIfNeeded",
+      "u": "@TagMeIfNeeded",
+      "rec": "NFC #2 · 10-2",
+      "s": "201.04"
+    },
+    "foot": "Margin 42.12 · 444.20 combined, the most of the four Divisional games"
+  },
+  "playoffs": {
+    "title": "Playoff results",
+    "games": [
+      {
+        "k": "afc",
+        "cap": "AFC · #1 vs #5 · FINAL",
+        "w": {
+          "seed": 5,
+          "n": "Patriots",
+          "u": "@n284",
+          "s": "175.34"
+        },
+        "l": {
+          "seed": 1,
+          "n": "Fins up",
+          "u": "@batesb",
+          "s": "172.30"
+        },
+        "res": "Patriots win by 3.04 and advance to the AFC Championship; Fins up are eliminated"
+      },
+      {
+        "k": "afc",
+        "cap": "AFC · #2 vs #3 · FINAL",
+        "w": {
+          "seed": 3,
+          "n": "Denver Broncos",
+          "u": "@OrderlyEric",
+          "s": "164.28"
+        },
+        "l": {
+          "seed": 2,
+          "n": "Baltimore Ravens",
+          "u": "@donovini",
+          "s": "162.84"
+        },
+        "res": "Denver Broncos win by 1.44 and advance to the AFC Championship; Baltimore Ravens are eliminated"
+      },
+      {
+        "k": "nfc",
+        "cap": "NFC · #1 vs #6 · FINAL",
+        "w": {
+          "seed": 1,
+          "n": "Detriot Lions",
+          "u": "@Winch98",
+          "s": "224.24"
+        },
+        "l": {
+          "seed": 6,
+          "n": "Packers",
+          "u": "@Blad3runn3r10",
+          "s": "147.20"
+        },
+        "res": "Detriot Lions win by 77.04 and advance to the NFC Championship; Packers are eliminated"
+      },
+      {
+        "k": "nfc",
+        "cap": "NFC · #2 vs #5 · FINAL",
+        "w": {
+          "seed": 5,
+          "n": "Da Bears",
+          "u": "@imurfather",
+          "s": "243.16"
+        },
+        "l": {
+          "seed": 2,
+          "n": "Team TagMeIfNeeded",
+          "u": "@TagMeIfNeeded",
+          "s": "201.04"
+        },
+        "res": "Da Bears win by 42.12 and advance to the NFC Championship; Team TagMeIfNeeded are eliminated"
+      }
+    ],
+    "note": "The Divisional round is complete. Four teams remain: #3 Denver Broncos and #5 Patriots in the AFC, #1 Detriot Lions and #5 Da Bears in the NFC."
+  },
+  "performers": [],
+  "thrillers": {
+    "title": "Thrillers",
+    "games": [
+      {
+        "cap": "AFC DIVISIONAL · FINAL · margin 1.44",
+        "w": {
+          "n": "Denver Broncos",
+          "sub": "@OrderlyEric · #3 · 9-3",
+          "s": "164.28"
+        },
+        "l": {
+          "n": "Baltimore Ravens",
+          "sub": "@donovini · #2 · 10-2",
+          "s": "162.84"
+        }
+      },
+      {
+        "cap": "AFC DIVISIONAL · FINAL · margin 3.04",
+        "w": {
+          "n": "Patriots",
+          "sub": "@n284 · #5 · 10-2",
+          "s": "175.34"
+        },
+        "l": {
+          "n": "Fins up",
+          "sub": "@batesb · #1 · 10-2",
+          "s": "172.30"
+        }
+      }
+    ],
+    "note": "Both AFC Divisional games were decided by under 10 points. The NFC games were not close: 77.04 and 42.12."
+  },
+  "spotlight": {
+    "title": "The AFC's top seed is out",
+    "game": {
+      "cap": "AFC DIVISIONAL · #1 vs #5 · margin 3.04",
+      "w": {
+        "n": "Patriots",
+        "sub": "@n284 · #5 · 10-2",
+        "s": "175.34"
+      },
+      "l": {
+        "n": "Fins up",
+        "sub": "@batesb · #1 · 10-2",
+        "s": "172.30"
+      }
+    },
+    "text": "Fins up earned the AFC bye at 10-2 but lost their first playoff game by 3.04. The Patriots, who beat #4 Team 16 (185.78) in the Wild Card round, have now won two playoff games and face the #3 Denver Broncos for the AFC title in Week 16."
+  },
+  "around": [
+    [
+      "Biggest blowout",
+      "Detriot Lions (@Winch98) 224.24 def. Packers (@Blad3runn3r10) 147.20, a 77.04-point margin, the largest of the four Divisional games."
+    ],
+    [
+      "Top playoff score",
+      "Da Bears (@imurfather) scored 243.16, the highest of the eight playoff scores this week."
+    ],
+    [
+      "Closest call",
+      "Denver Broncos (@OrderlyEric) 164.28 def. Baltimore Ravens (@donovini) 162.84, a 1.44-point margin."
+    ],
+    [
+      "Seeds",
+      "The #1 seeds split: the NFC's Detriot Lions advanced, while the AFC's Fins up were eliminated. Two #5 seeds, the Patriots and Da Bears, are still alive."
+    ]
+  ],
+  "preview": {
+    "title": "Conference Championships · Week 16",
+    "games": [
+      {
+        "k": "afc",
+        "cap": "AFC · #3 vs #5 · Broncos 57% to win",
+        "a": {
+          "seed": 3,
+          "n": "Denver Broncos",
+          "u": "@OrderlyEric",
+          "rec": "9-3",
+          "proj": "189.10",
+          "win": "57%"
+        },
+        "b": {
+          "seed": 5,
+          "n": "Patriots",
+          "u": "@n284",
+          "rec": "10-2",
+          "proj": "174.59",
+          "win": "43%"
+        }
+      },
+      {
+        "k": "nfc",
+        "cap": "NFC · #1 vs #5 · Lions 72% to win",
+        "a": {
+          "seed": 1,
+          "n": "Detriot Lions",
+          "u": "@Winch98",
+          "rec": "12-0",
+          "proj": "232.08",
+          "win": "72%"
+        },
+        "b": {
+          "seed": 5,
+          "n": "Da Bears",
+          "u": "@imurfather",
+          "rec": "9-3",
+          "proj": "185.71",
+          "win": "28%"
+        }
+      }
+    ],
+    "notes": [
+      "Conference Championships are Week 16; the winners meet in the Super Bowl in Week 17. Projections are Sleeper's for Week 16. Eliminated in Week 15: Fins up, Baltimore Ravens, Packers and Team TagMeIfNeeded.",
+      "AFC Championship — #3 Denver Broncos vs #5 Patriots: Denver Broncos 57% to win, by 6.73 expected. Sleeper projects Denver Broncos 189.10, Patriots 174.59; season averages 188.14 vs 181.10, last-3 averages 178.70 vs 187.82. How they got here: the Broncos beat #6 Buffalo Bills 223.80–155.28 and #2 Baltimore Ravens 164.28–162.84; the Patriots beat #4 Team 16 (185.78) and #1 Fins up 175.34–172.30. They have not played each other this season. Top projected starters: Denver Broncos: J. Goff (QB · DET, 18.15), A. Singleton (LB · DEN, 18.04), A. Jeanty (RB · LV, 16.48). Patriots: J. Daniels (QB · WAS, 16.23), C. Brown (RB · CIN, 14.00), N. Landman (LB · LAR, 13.05). The Broncos' 14.51-point projection edge outweighs the Patriots' hotter last three weeks and steadier scoring (week-to-week swings of 21.28 vs 29.96).",
+      "NFC Championship — #1 Detriot Lions vs #5 Da Bears: Detriot Lions 72% to win, by 30.36 expected. Sleeper projects Detriot Lions 232.08, Da Bears 185.71; season averages 229.69 vs 202.25, last-3 averages 204.86 vs 203.59. How they got here: the Lions had a Wild Card bye and beat #6 Packers 224.24–147.20; the Bears beat #4 New Orleans Saints! 210.12–130.12 and #2 Team TagMeIfNeeded 243.16–201.04. They met in Week 12: Detriot Lions 262.40, Da Bears 186.66. Top projected starters: Detriot Lions: N. Dean (LB · LV, 20.55), C. Lamb (WR · DAL, 20.21), C. Hubbard (RB · CAR, 18.94). Da Bears: A. Reese (LB · NYG, 18.72), T. Pollard (RB · TEN, 18.25), P. Mahomes (QB · KC, 17.52). The Lions' 46.37-point projection edge decides most of it; the Bears' wider week-to-week swings (43.07 vs 27.60) keep their chance at 28%.",
+      "Win chances blend Sleeper's projection (half), season average and last-3 average (a quarter each), with each team's week-to-week swings setting the spread. They're estimates, not guarantees."
+    ]
+  },
+  "footer": "Scores and records from Sleeper, final through Week 15. Seeds and the playoff schedule follow the MNFL 2.0 playoff bracket."
+}
