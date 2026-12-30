@@ -1,0 +1,168 @@
+{
+  "week": 16,
+  "kicker": "Week 16 · Conference Championships",
+  "headline": "Broncos and Lions reach the Super Bowl; Lions hold off Bears by 6.86",
+  "dek": "Denver Broncos (@OrderlyEric) beat the Patriots by 65.96 and Detriot Lions (@Winch98) edged Da Bears 261.00–254.14 to set up a Week 17 Super Bowl.",
+  "body": [
+    "The #3 Denver Broncos won the AFC Championship 216.68–150.72 over the #5 Patriots, a 65.96-point margin. The Broncos beat their Week 16 Sleeper projection by 34.13, while the Patriots finished 13.74 under theirs.",
+    "In the NFC, the #1 Detriot Lions beat the #5 Da Bears 261.00–254.14, by 6.86. The Bears beat their projection by 80.31 and still lost. The Super Bowl in Week 17 is AFC #3 Denver Broncos vs NFC #1 Detriot Lions, with the Lions 86% to win by the computed chances."
+  ],
+  "finals": [
+    [
+      "Detriot Lions",
+      "261.00",
+      "Da Bears",
+      "254.14"
+    ],
+    [
+      "Denver Broncos",
+      "216.68",
+      "Patriots",
+      "150.72"
+    ]
+  ],
+  "gotw": {
+    "label": "GAME OF THE WEEK",
+    "w": {
+      "n": "Detriot Lions",
+      "u": "@Winch98",
+      "rec": "NFC #1 · 12-0",
+      "s": "261.00"
+    },
+    "l": {
+      "n": "Da Bears",
+      "u": "@imurfather",
+      "rec": "NFC #5 · 9-3",
+      "s": "254.14"
+    },
+    "foot": "Margin 6.86 · 515.14 combined, the most of the two Conference Championships"
+  },
+  "playoffs": {
+    "title": "Playoff results",
+    "games": [
+      {
+        "k": "afc",
+        "cap": "AFC · #3 vs #5 · FINAL",
+        "w": {
+          "seed": 3,
+          "n": "Denver Broncos",
+          "u": "@OrderlyEric",
+          "s": "216.68"
+        },
+        "l": {
+          "seed": 5,
+          "n": "Patriots",
+          "u": "@n284",
+          "s": "150.72"
+        },
+        "res": "Denver Broncos win by 65.96 and advance to the Super Bowl; Patriots are eliminated"
+      },
+      {
+        "k": "nfc",
+        "cap": "NFC · #1 vs #5 · FINAL",
+        "w": {
+          "seed": 1,
+          "n": "Detriot Lions",
+          "u": "@Winch98",
+          "s": "261.00"
+        },
+        "l": {
+          "seed": 5,
+          "n": "Da Bears",
+          "u": "@imurfather",
+          "s": "254.14"
+        },
+        "res": "Detriot Lions win by 6.86 and advance to the Super Bowl; Da Bears are eliminated"
+      }
+    ],
+    "note": "The Conference Championships are complete. The Super Bowl in Week 17 is AFC #3 Denver Broncos vs NFC #1 Detriot Lions."
+  },
+  "performers": [],
+  "thrillers": {
+    "title": "Thrillers",
+    "games": [
+      {
+        "cap": "NFC CHAMPIONSHIP · FINAL · margin 6.86",
+        "w": {
+          "n": "Detriot Lions",
+          "sub": "@Winch98 · #1 · 12-0",
+          "s": "261.00"
+        },
+        "l": {
+          "n": "Da Bears",
+          "sub": "@imurfather · #5 · 9-3",
+          "s": "254.14"
+        }
+      }
+    ],
+    "note": "The NFC Championship was the only one of the two playoff games decided by under 10 points; the AFC Championship margin was 65.96."
+  },
+  "spotlight": {
+    "title": "Bears beat their projection by 80.31 and still lost",
+    "game": {
+      "cap": "NFC CHAMPIONSHIP · #1 vs #5 · margin 6.86",
+      "w": {
+        "n": "Detriot Lions",
+        "sub": "@Winch98 · #1 · 12-0",
+        "s": "261.00"
+      },
+      "l": {
+        "n": "Da Bears",
+        "sub": "@imurfather · #5 · 9-3",
+        "s": "254.14"
+      }
+    },
+    "text": "Da Bears were projected for 173.83 and scored 254.14, but the Lions answered with 261.00, 27.50 above their own 233.50 projection. The Lions, 72% favorites in the Week 15 recap, finished 6.86 ahead. The Bears' run, which included wins over #4 New Orleans Saints! (210.12–130.12) and #2 Team TagMeIfNeeded (243.16–201.04), ends one game short of the Super Bowl."
+  },
+  "around": [
+    [
+      "AFC Championship breakdown",
+      "#3 Denver Broncos (@OrderlyEric) 216.68 def. #5 Patriots (@n284) 150.72, a 65.96-point margin. The Broncos beat their 182.55 Sleeper projection by 34.13; the Patriots finished 13.74 under their 164.46. Broncos leaders: J. Verse (DL · CLE, 33), C. Douglas (WR · MIA, 28), A. Jeanty (RB · LV, 25.7); Patriots leaders: K. Shakir (WR · BUF, 23.3), D. Boston (WR · CLE, 18.9), R. Green (DB · SF, 14). The Broncos were the 57% favorite in the Week 15 recap, and the favorite won. Their playoff path: 223.80–155.28 over #6 Buffalo Bills, 164.28–162.84 over #2 Baltimore Ravens and 216.68–150.72 over the Patriots."
+    ],
+    [
+      "NFC Championship breakdown",
+      "#1 Detriot Lions (@Winch98) 261.00 def. #5 Da Bears (@imurfather) 254.14, a 6.86-point margin with 515.14 combined. The Lions beat their 233.50 projection by 27.50; the Bears beat their 173.83 projection by 80.31. Lions leaders: N. Dean (LB · LV, 34), G. Pickens (WR · DAL, 31.3), M. Parsons (LB · GB, 31); Bears leaders: K. Byard III (DB · NE, 38), A. Reese (LB · NYG, 29), E. Mascarenas-Arnold (LB · CLE, 24). The Lions were the 72% favorite and held on. Their playoff path: a Wild Card bye, 224.24–147.20 over #6 Packers and 261.00–254.14 over the Bears."
+    ],
+    [
+      "Top playoff score",
+      "Detriot Lions (@Winch98) scored 261.00, the highest of the four playoff scores this week; Da Bears' 254.14 was second."
+    ],
+    [
+      "Favorites",
+      "Both favorites from the Week 15 recap's win chances won: Denver Broncos (57%) and Detriot Lions (72%)."
+    ]
+  ],
+  "preview": {
+    "title": "Super Bowl · Week 17",
+    "games": [
+      {
+        "k": "afc",
+        "cap": "SUPER BOWL · AFC #3 vs NFC #1 · Lions 86% to win",
+        "a": {
+          "seed": 3,
+          "n": "Denver Broncos",
+          "u": "@OrderlyEric",
+          "rec": "9-3",
+          "proj": "172.52",
+          "win": "14%"
+        },
+        "b": {
+          "seed": 1,
+          "n": "Detriot Lions",
+          "u": "@Winch98",
+          "rec": "12-0",
+          "proj": "226.47",
+          "win": "86%"
+        }
+      }
+    ],
+    "notes": [
+      "The Super Bowl is Week 17: AFC champion #3 Denver Broncos vs NFC champion #1 Detriot Lions. Projections are Sleeper's for Week 17. Eliminated in Week 16: Patriots and Da Bears.",
+      "Super Bowl — AFC #3 Denver Broncos vs NFC #1 Detriot Lions: Detriot Lions 86% to win, by 43.52 expected. Sleeper projects Detriot Lions 226.47, Denver Broncos 172.52; season averages 231.65 vs 189.92, last-3 averages 226.37 vs 201.92. How they got here: the Broncos beat #6 Buffalo Bills 223.80–155.28, #2 Baltimore Ravens 164.28–162.84 and #5 Patriots 216.68–150.72; the Lions had a Wild Card bye, then beat #6 Packers 224.24–147.20 and #5 Da Bears 261.00–254.14. They have not played each other this season. Top projected starters: Denver Broncos: J. Goff (QB · DET, 16.46), A. Jeanty (RB · LV, 15.47), K. Elliss (LB · NO, 14.60). Detriot Lions: C. Williams (QB · CHI, 20.40), N. Dean (LB · LV, 20.17), C. Lamb (WR · DAL, 18.79). The Lions' 53.95-point projection edge decides most of it; the Broncos' hotter last three weeks (201.92 vs their 189.92 season average) and wider week-to-week swings (29.81 vs 27.79) keep their chance at 14%.",
+      "Keys to the win — Denver Broncos: The target is 227.74, the Lions' expected score. The Broncos' projection (172.52) is 55.22 short of it, their season average (189.92) 37.82 short and their last-3 average (201.92) 25.82 short. They lean on J. Goff (16.46), A. Jeanty (15.47) and K. Elliss (14.60), 46.53 projected combined. To reach 227.74 they would need to beat their own projection by 55.22; they have scored at least that much in 1 of 16 weeks this season (247.68 in Week 4).",
+      "Keys to the win — Detriot Lions: The target is 184.22, the Broncos' expected score. The Lions' projection (226.47) is 42.25 above it, their season average (231.65) 47.43 above and their last-3 average (226.37) 42.15 above. They lean on C. Williams (20.40), N. Dean (20.17) and C. Lamb (18.79), 59.36 projected combined. 15 of their 16 weekly scores this season were above 184.22; the exception was 178.78 in Week 8.",
+      "Win chances blend Sleeper's projection (half), season average and last-3 average (a quarter each), with each team's week-to-week swings setting the spread. They're estimates, not guarantees."
+    ]
+  },
+  "footer": "Scores and records from Sleeper, final through Week 16. Seeds and the playoff schedule follow the MNFL 2.0 playoff bracket."
+}
